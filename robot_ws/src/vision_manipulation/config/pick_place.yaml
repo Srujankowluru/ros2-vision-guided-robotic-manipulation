@@ -1,0 +1,85 @@
+# Parameters for the vision-guided pick-and-place pipeline.
+# Units: metres, radians, seconds. Positions are in the robot base frame
+# (base_link) unless stated otherwise; the table top is z = 0 in base_link.
+
+/**:
+  ros__parameters:
+    robot_frame: base_link
+    target_class: red_cube
+    place_position: [0.45, 0.30, 0.0]      # centre of the place zone on the table surface
+    object_classes: [red_cube, green_cube, blue_cube]
+    object_sizes_m: [0.05, 0.05, 0.05]     # edge length of each (cubic) object
+
+image_subscriber:
+  ros__parameters:
+    rgb_topic: /camera/image
+    depth_topic: /camera/depth_image
+    camera_info_topic: /camera/camera_info
+    output_rate_hz: 2.0                    # throttle for downstream YOLO inference
+    sync_slop_s: 0.05
+    min_valid_depth_fraction: 0.5          # reject frames whose depth is mostly invalid
+
+# model_path and device are set by pipeline.launch.py arguments (model_path:=..., device:=cpu|0);
+# they are deliberately not listed here because node-specific YAML entries would override them.
+object_detector:
+  ros__parameters:
+    confidence_threshold: 0.5
+    iou_threshold: 0.45
+    image_size: 640
+    publish_annotated: true
+
+object_localizer:
+  ros__parameters:
+    min_depth_m: 0.15
+    max_depth_m: 3.0
+    bbox_shrink: 0.03                      # ignore the outer 3 % of the box (edge pixels mix with background)
+    min_valid_depth_fraction: 0.3
+    min_bbox_px: 6.0
+    min_confidence: 0.5
+    support_plane_z: 0.0                   # table height in robot frame
+    support_plane_margin_m: 0.008          # points below this height are treated as table
+    workspace_min: [0.20, -0.55, -0.02]
+    workspace_max: [0.85, 0.55, 0.30]
+    min_reach_m: 0.20                      # horizontal distance from the base axis
+    max_reach_m: 0.80
+    tf_timeout_s: 0.3
+
+manipulation_controller:
+  ros__parameters:
+    arm_group: ur_manipulator
+    ee_link: tool0
+    tcp_link: gripper_tcp
+    tcp_offset_m: 0.08                     # tool0 -> gripper_tcp along tool Z (checked against TF at start)
+    grasp_height_offset_m: 0.005           # TCP height above the object centre when grasping
+    approach_distance_m: 0.12
+    place_release_clearance_m: 0.005       # gap between object bottom and table when releasing
+    joint_names: [shoulder_pan_joint, shoulder_lift_joint, elbow_joint, wrist_1_joint, wrist_2_joint, wrist_3_joint]
+    home_joints: [0.0, -1.9, 1.9, -1.5708, -1.5708, 0.0]
+    velocity_scaling: 0.3
+    acceleration_scaling: 0.3
+    planning_time_s: 5.0
+    planning_attempts: 5
+    planner_id: RRTConnectkConfigDefault
+    cartesian_step_m: 0.005
+    min_cartesian_fraction: 0.95
+    gripper_joints: [finger_left_joint, finger_right_joint]
+    gripper_open_position: 0.0
+    gripper_closed_position: 0.045         # fully closed (no object)
+    gripper_motion_time_s: 1.5
+    grasp_detect_margin_m: 0.004           # fingers stopped this far short of closed => object held
+    max_target_age_s: 3.0
+    use_sim_grasp_assist: true             # Gazebo DetachableJoint attach/detach (simulation only)
+    verify_after_place: true
+    collision_object_names: [work_table, robot_pedestal]
+    collision_object_centers: [0.60, 0.0, -0.375,   0.0, 0.0, -0.38]
+    collision_object_sizes: [0.90, 1.20, 0.75,      0.25, 0.25, 0.74]
+
+task_verifier:
+  ros__parameters:
+    tolerance_xy_m: 0.04
+    tolerance_z_m: 0.03
+    observation_timeout_s: 6.0
+    gripper_joints: [finger_left_joint, finger_right_joint]
+    gripper_open_threshold: 0.01
+    ground_truth_prefix: /sim/ground_truth/   # + object class; Gazebo only, evaluation only
+    ground_truth_frame: world
