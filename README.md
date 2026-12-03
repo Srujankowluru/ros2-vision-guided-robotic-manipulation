@@ -31,6 +31,8 @@ From `outputs/metrics/evaluation_results.json` via `scripts/evaluate.py`.
 | Pick-and-place (18 random layouts) | **18/18** (vision verifier and Gazebo GT) |
 | Placement error (GT, XY) | mean 0.74 mm, max 1.05 mm |
 
+These are the original **3-class detector baseline** results. The later detector comparison in [Part 5 of the perception report](docs/perception_v2.md#part-5-multi-seed-segmenters-and-closed-loop-with-cube_det_v1-2026-12-03) is a separate, controlled 32-trial campaign and is reported separately below.
+
 ![Pipeline scores](assets/pipeline_scores.png)
 
 <p align="center">
@@ -50,25 +52,15 @@ Using the 2D box centre as a 3D point hits the **front face** of the cube (~3 cm
 
 Rejects (bad box, empty depth, out of reach, …) go to `/vision/rejected_objects`.
 
-## Perception notes (optional path)
+## Perception notes and latest detector comparison
 
-A newer mask + point-cloud path is documented in [`docs/perception_v2.md`](docs/perception_v2.md). Headline pick-and-place numbers above are the **baseline** YOLO-box + depth pipeline. Learned segmenters help in-domain; classical merging still hurts when cubes touch.
+The optional mask + point-cloud path and its full evaluation are documented in [`docs/perception_v2.md`](docs/perception_v2.md).
+
+- The synthetic segmenter reached mask mAP50-95 **0.830 ± 0.003** across three validation seeds. This is an in-domain synthetic validation result, not a real-camera result.
+- In the separate 32-trial Gazebo comparison using the baseline localizer, the original 3-class detector achieved **18/18** nominal, **3/6** touching and **6/6** stacked successes. `cube_det_v1` (class-agnostic detector + colour crop) achieved **11/18**, **1/6** and **2/6**, respectively; on unreachable targets it refused one and placed one off target.
+- Therefore, `cube_det_v1` was worse in this closed-loop Gazebo setup. The real RGB-D cascade results in Part 3 are a separate evaluation and do not establish improved Gazebo manipulation performance.
 
 ![Perception coverage](assets/perception_v2b_coverage.png)
-
-## Screen recording (add when you upload)
-
-Record a 20–40 s clip of `scripts/start_stack.sh` + one `pick_and_place` call (RViz + Gazebo GUI). Drop it at:
-
-```text
-assets/demo_pick_place.mp4
-```
-
-Then uncomment this line in the README:
-
-```markdown
-<!-- ![demo](assets/demo_pick_place.mp4) -->
-```
 
 ## Quick start
 
@@ -105,7 +97,7 @@ Weights and datasets are generated locally (gitignored).
 
 - **Sim only.** Ideal depth; real RGB-D will be worse than ~1 mm.  
 - **Grasp assist.** After finger-width check, a Gazebo detachable joint holds the cube in transit. Friction-only grasp was not the scored protocol.  
-- **Same-domain detector.** Fine-tuned on this scene’s renders.  
+- **Same-domain detector.** The original detector was fine-tuned on this scene’s renders.  
 - **Simple layouts.** Isolated 5 cm cubes, fixed camera, spacing kept for planning.
 
 MIT for this repo’s code. UR description / MoveIt packages and Ultralytics weights keep their own licenses.
