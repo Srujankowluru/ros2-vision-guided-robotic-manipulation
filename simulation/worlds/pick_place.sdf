@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<!--
+  Pick-and-place work cell (Gazebo Harmonic / gz-sim 8).
+  World frame = floor. The UR5e (spawned separately from URDF) is mounted at
+  (0, 0, 0.75), so robot base_link coordinates = world coordinates - (0, 0, 0.75).
+
+  Default object poses (world frame):
+    red_cube   (0.50, -0.15, 0.775)
+    green_cube (0.62,  0.02, 0.775)
+    blue_cube  (0.40, -0.32, 0.775)
+    place_zone (0.45,  0.30, 0.750)
+  Keep in sync with config/pick_place.yaml (sim.default_object_poses, place_position).
+-->
+<sdf version="1.9">
+  <world name="pick_place">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <scene>
+      <ambient>0.6 0.6 0.6 1</ambient>
+      <background>0.75 0.8 0.85 1</background>
+      <shadows>false</shadows>
+    </scene>
+
+    <light type="directional" name="sun">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.3 0.2 -0.9</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1</ambient>
+            <diffuse>0.5 0.5 0.5 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <include>
+      <uri>model://robot_pedestal</uri>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://work_table</uri>
+      <pose>0.60 0 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://place_zone</uri>
+      <pose>0.45 0.30 0.75 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://red_cube</uri>
+      <pose>0.50 -0.15 0.775 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://green_cube</uri>
+      <pose>0.62 0.02 0.775 0 0 0.3</pose>
+    </include>
+    <include>
+      <uri>model://blue_cube</uri>
+      <pose>0.40 -0.32 0.775 0 0 -0.2</pose>
+    </include>
+  </world>
+</sdf>
