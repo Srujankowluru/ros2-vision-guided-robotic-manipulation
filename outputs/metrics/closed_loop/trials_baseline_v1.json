@@ -1,0 +1,7560 @@
+{
+ "summary": {
+  "method": "baseline",
+  "localizer_params": {
+   "localization_method": "baseline",
+   "verify_with_baseline": true,
+   "max_estimator_disagreement_m": 0.015,
+   "fallback_to_baseline": true
+  },
+  "seed": 7,
+  "plan": [
+   [
+    "nominal",
+    18
+   ],
+   [
+    "touching",
+    6
+   ],
+   [
+    "stacked",
+    6
+   ],
+   [
+    "unreachable",
+    2
+   ]
+  ],
+  "by_scenario": {
+   "nominal": {
+    "trials": 18,
+    "categories": {
+     "success": 18
+    },
+    "valid_trials": 18,
+    "target_published": 18,
+    "published_target_error_xy_mm_mean": 1.1136369351737534,
+    "published_target_error_xy_mm_max": 1.2550997423439096
+   },
+   "touching": {
+    "trials": 6,
+    "categories": {
+     "execution_failed": 1,
+     "grasp_failed": 2,
+     "success": 3
+    },
+    "valid_trials": 6,
+    "target_published": 6,
+    "published_target_error_xy_mm_mean": 14.223666209672913,
+    "published_target_error_xy_mm_max": 25.12549068382492
+   },
+   "stacked": {
+    "trials": 6,
+    "categories": {
+     "success": 6
+    },
+    "valid_trials": 6,
+    "target_published": 6,
+    "published_target_error_xy_mm_mean": 1.4044985635176472,
+    "published_target_error_xy_mm_max": 2.5595166826744706
+   },
+   "unreachable": {
+    "trials": 2,
+    "categories": {
+     "refused_by_perception": 2
+    },
+    "valid_trials": 2,
+    "target_published": 0,
+    "published_target_error_xy_mm_mean": null,
+    "published_target_error_xy_mm_max": null
+   }
+  },
+  "grasp_assist": "Gazebo DetachableJoint attaches the object after the fingers close on it (simulation shortcut)",
+  "depth": "ideal Gazebo depth (no noise model)"
+ },
+ "trials": [
+  {
+   "trial": 0,
+   "scenario": "nominal",
+   "target_class": "red_cube",
+   "method": "baseline",
+   "scenario_detail": {},
+   "layout_world": {
+    "red_cube": [
+     0.4568648123949436,
+     -0.300049937820014,
+     0.9483492633509023
+    ],
+    "green_cube": [
+     0.37390397460028907,
+     -0.09598253771745474,
+     -0.8439014238462192
+    ],
+    "blue_cube": [
+     0.4900913324170296,
+     0.05823162607618021,
+     -2.363721990294322
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "red_cube": {
+     "estimate": [
+      0.456213116645813,
+      -0.3009832799434662,
+      0.025657175957451116
+     ],
+     "ground_truth": [
+      0.4568775939576256,
+      -0.30005086669804737,
+      0.02499923440904528
+     ],
+     "error_m": 0.0013205346035847973,
+     "error_xy_m": 0.0011449561380883495
+    },
+    "blue_cube": {
+     "estimate": [
+      0.48949187994003296,
+      0.057310789823532104,
+      0.025644673161470143
+     ],
+     "ground_truth": [
+      0.49009133241702335,
+      0.05823162607618221,
+      0.024999597623182157
+     ],
+     "error_m": 0.0012741291639634248,
+     "error_xy_m": 0.0010987641586639972
+    },
+    "green_cube": {
+     "estimate": [
+      0.3732798397541046,
+      -0.09702018648386002,
+      0.025692134405929233
+     ],
+     "ground_truth": [
+      0.37390397460028907,
+      -0.09598253771745473,
+      0.024999597623173497
+     ],
+     "error_m": 0.0013949431759443733,
+     "error_xy_m": 0.001210891931034355
+    }
+   },
+   "target_published": true,
+   "rejected_objects": {},
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.4568775939576256,
+     -0.30005086669804737,
+     0.02499923440904528
+    ],
+    "green_cube": [
+     0.37390397460028907,
+     -0.09598253771745473,
+     0.024999597623173497
+    ],
+    "blue_cube": [
+     0.49009133241702335,
+     0.05823162607618221,
+     0.024999597623182157
+    ]
+   },
+   "wall_time_s": 20.224424292999174,
+   "report": {
+    "target_class": "red_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       2.618875579427309e-17,
+       -2.620367896516149e-17
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.016083009,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010410196002339944,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "close_gripper",
+      "type": "gripper",
+      "command": 0.045,
+      "finger_positions": [
+       0.02498479674357534,
+       0.025009822283185414
+      ]
+     },
+     {
+      "stage": "retreat_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010437181001179852,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "move_pre_place",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.014789446000000001,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.01169786099853809,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "open_gripper_release",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       1.3684555723492785e-11,
+       1.3791030593766293e-11
+      ]
+     },
+     {
+      "stage": "retreat_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010382160002336605,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "return_home",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.01656791,
+      "error_code": 1,
+      "execution_success": true
+     }
+    ],
+    "success": true,
+    "grasp_assist": true,
+    "start_time": 29.860000000000003,
+    "target": {
+     "position": [
+      0.456213116645813,
+      -0.3009832799434662,
+      0.025657175957451116
+     ],
+     "yaw": -0.6217397238771358,
+     "confidence": 0.984583854675293,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "grasp_detected": true,
+    "motion_success": true,
+    "verification": {
+     "target_class": "red_cube",
+     "expected_position": [
+      0.45,
+      0.3,
+      0.025
+     ],
+     "tolerance_xy_m": 0.04,
+     "tolerance_z_m": 0.03,
+     "checks": {
+      "gripper_open": true,
+      "target_observed": true,
+      "within_tolerance": true
+     },
+     "finger_positions": [
+      -7.271398463372753e-16,
+      7.271223764486677e-16
+     ],
+     "observed_position": [
+      0.45050495862960815,
+      0.29877713322639465,
+      0.0256579792196278
+     ],
+     "placement_error_xy_m": 0.0013230216791888397,
+     "placement_error_z_m": 0.0006579792196277981,
+     "ground_truth": {
+      "position": [
+       0.45070078824801024,
+       0.29977688972274213,
+       0.02499914382039703
+      ],
+      "placement_error_xy_m": 0.0007354470506891205,
+      "placement_error_z_m": 8.561796029718516e-07,
+      "within_tolerance": true,
+      "localization_error_m": 0.0012132297287455773
+     },
+     "success": true
+    },
+    "end_time": 49.910000000000004
+   },
+   "final_ground_truth": [
+    0.45070078824801024,
+    0.29977688972274213,
+    0.02499914382039703
+   ],
+   "gt_placement_error_xy_m": 0.0007354470506891205,
+   "gt_success": true,
+   "category": "success",
+   "video": "data/runs/closed_loop/baseline_v1/trial00_nominal_red_cube.mp4"
+  },
+  {
+   "trial": 1,
+   "scenario": "nominal",
+   "target_class": "green_cube",
+   "method": "baseline",
+   "scenario_detail": {},
+   "layout_world": {
+    "green_cube": [
+     0.42366885832031476,
+     -0.047460392125037665,
+     2.813038249138769
+    ],
+    "red_cube": [
+     0.5404439730437746,
+     -0.1697593484350865,
+     2.9923990819306976
+    ],
+    "blue_cube": [
+     0.36537228460385957,
+     0.07498828329580015,
+     -1.321923840887839
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "green_cube": {
+     "estimate": [
+      0.42302021384239197,
+      -0.04838716238737106,
+      0.02567229808955157
+     ],
+     "ground_truth": [
+      0.42366885832031476,
+      -0.047460392125037665,
+      0.024999597623173497
+     ],
+     "error_m": 0.0013161187998621251,
+     "error_xy_m": 0.0011312129675199285
+    },
+    "red_cube": {
+     "estimate": [
+      0.5398257970809937,
+      -0.1705988049507141,
+      0.025621786243583376
+     ],
+     "ground_truth": [
+      0.5404439730437746,
+      -0.16975934843508653,
+      0.024999597623173497
+     ],
+     "error_m": 0.0012140623715267919,
+     "error_xy_m": 0.0010425107973492213
+    },
+    "blue_cube": {
+     "estimate": [
+      0.36470070481300354,
+      0.07390643656253815,
+      0.025694161046622498
+     ],
+     "ground_truth": [
+      0.36537228460385957,
+      0.07498828329580015,
+      0.024999597623173497
+     ],
+     "error_m": 0.0014504585891879462,
+     "error_xy_m": 0.0012733466808987615
+    }
+   },
+   "target_published": true,
+   "rejected_objects": {},
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.5404439730437746,
+     -0.16975934843508653,
+     0.024999597623173497
+    ],
+    "green_cube": [
+     0.42366885832031476,
+     -0.047460392125037665,
+     0.024999597623173497
+    ],
+    "blue_cube": [
+     0.36537228460385957,
+     0.07498828329580015,
+     0.024999597623173497
+    ]
+   },
+   "wall_time_s": 20.57096216499849,
+   "report": {
+    "target_class": "green_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       -6.970905732631161e-16,
+       6.97080421739226e-16
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.014605555,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.01053020600011223,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "close_gripper",
+      "type": "gripper",
+      "command": 0.045,
+      "finger_positions": [
+       0.024986024969599528,
+       0.025014815287319494
+      ]
+     },
+     {
+      "stage": "retreat_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.01518124100039131,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "move_pre_place",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.014891788,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.02037420899796416,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "open_gripper_release",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       5.2967195133980885e-12,
+       5.3373174217218035e-12
+      ]
+     },
+     {
+      "stage": "retreat_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.011743147999368375,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "return_home",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.018685669,
+      "error_code": 1,
+      "execution_success": true
+     }
+    ],
+    "success": true,
+    "grasp_assist": true,
+    "start_time": 58.059000000000005,
+    "target": {
+     "position": [
+      0.42302021384239197,
+      -0.04838716238737106,
+      0.02567229808955157
+     ],
+     "yaw": -0.32859892478938896,
+     "confidence": 0.9731045365333557,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "grasp_detected": true,
+    "motion_success": true,
+    "verification": {
+     "target_class": "green_cube",
+     "expected_position": [
+      0.45,
+      0.3,
+      0.025
+     ],
+     "tolerance_xy_m": 0.04,
+     "tolerance_z_m": 0.03,
+     "checks": {
+      "gripper_open": true,
+      "target_observed": true,
+      "within_tolerance": true
+     },
+     "finger_positions": [
+      -2.466026304752807e-15,
+      2.4655107795018714e-15
+     ],
+     "observed_position": [
+      0.4499768018722534,
+      0.2987767457962036,
+      0.02566034782685158
+     ],
+     "placement_error_xy_m": 0.0012234741518464753,
+     "placement_error_z_m": 0.0006603478268515789,
+     "ground_truth": {
+      "position": [
+       0.4506713549114348,
+       0.29978140100711825,
+       0.0249998789266207
+      ],
+      "placement_error_xy_m": 0.000706047404071782,
+      "placement_error_z_m": 1.2107337930139517e-07,
+      "within_tolerance": true,
+      "localization_error_m": 0.0013885082589693884
+     },
+     "success": true
+    },
+    "end_time": 78.408
+   },
+   "final_ground_truth": [
+    0.4506713549114348,
+    0.29978140100711825,
+    0.0249998789266207
+   ],
+   "gt_placement_error_xy_m": 0.000706047404071782,
+   "gt_success": true,
+   "category": "success",
+   "video": "data/runs/closed_loop/baseline_v1/trial01_nominal_green_cube.mp4"
+  },
+  {
+   "trial": 2,
+   "scenario": "nominal",
+   "target_class": "blue_cube",
+   "method": "baseline",
+   "scenario_detail": {},
+   "layout_world": {
+    "blue_cube": [
+     0.3976041775079544,
+     -0.3175701138184648,
+     -1.2033441888605616
+    ],
+    "red_cube": [
+     0.6193216985096104,
+     -0.2842150186403131,
+     0.5127089493874575
+    ],
+    "green_cube": [
+     0.5745319911499893,
+     -0.15337607799521646,
+     -1.1677477683862945
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "red_cube": {
+     "estimate": [
+      0.6187635660171509,
+      -0.2850615084171295,
+      0.025590546821839054
+     ],
+     "ground_truth": [
+      0.6193216985096105,
+      -0.2842150186403132,
+      0.024999597623173497
+     ],
+     "error_m": 0.001173574785344856,
+     "error_xy_m": 0.0010139313691733584
+    },
+    "blue_cube": {
+     "estimate": [
+      0.3969098925590515,
+      -0.3185335695743561,
+      0.025681754185907478
+     ],
+     "ground_truth": [
+      0.39760417750795446,
+      -0.3175701138184648,
+      0.024999597623173497
+     ],
+     "error_m": 0.0013695313650713785,
+     "error_xy_m": 0.0011875515078653364
+    },
+    "green_cube": {
+     "estimate": [
+      0.5739415287971497,
+      -0.15425266325473785,
+      0.02560723610970552
+     ],
+     "ground_truth": [
+      0.5745319911499892,
+      -0.15337607799521644,
+      0.024999597623173497
+     ],
+     "error_m": 0.0012191275723426056,
+     "error_xy_m": 0.0010569046822353693
+    }
+   },
+   "target_published": true,
+   "rejected_objects": {},
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.6193216985096105,
+     -0.2842150186403132,
+     0.024999597623173497
+    ],
+    "green_cube": [
+     0.5745319911499892,
+     -0.15337607799521644,
+     0.024999597623173497
+    ],
+    "blue_cube": [
+     0.39760417750795446,
+     -0.3175701138184648,
+     0.024999597623173497
+    ]
+   },
+   "wall_time_s": 22.65898585299874,
+   "report": {
+    "target_class": "blue_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       -1.7960222270353885e-15,
+       1.7960818439316325e-15
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.016931372,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010810437001055107,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "close_gripper",
+      "type": "gripper",
+      "command": 0.045,
+      "finger_positions": [
+       0.024968573697249224,
+       0.02501855223452686
+      ]
+     },
+     {
+      "stage": "retreat_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010198075000516837,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "move_pre_place",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.016930689,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010984385000483599,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "open_gripper_release",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       1.3781172370300453e-11,
+       1.3886830543875665e-11
+      ]
+     },
+     {
+      "stage": "retreat_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010999537000316195,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "return_home",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.015769007,
+      "error_code": 1,
+      "execution_success": true
+     }
+    ],
+    "success": true,
+    "grasp_assist": true,
+    "start_time": 86.165,
+    "target": {
+     "position": [
+      0.3969098925590515,
+      -0.3185335695743561,
+      0.025681754185907478
+     ],
+     "yaw": 0.3662024597756852,
+     "confidence": 0.9792230129241943,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "grasp_detected": true,
+    "motion_success": true,
+    "verification": {
+     "target_class": "blue_cube",
+     "expected_position": [
+      0.45,
+      0.3,
+      0.025
+     ],
+     "tolerance_xy_m": 0.04,
+     "tolerance_z_m": 0.03,
+     "checks": {
+      "gripper_open": true,
+      "target_observed": true,
+      "within_tolerance": true
+     },
+     "finger_positions": [
+      -5.466981110067979e-15,
+      5.445194496746413e-15
+     ],
+     "observed_position": [
+      0.45005396008491516,
+      0.29876434803009033,
+      0.0256605768828998
+     ],
+     "placement_error_xy_m": 0.0012368296089218052,
+     "placement_error_z_m": 0.0006605768828997979,
+     "ground_truth": {
+      "position": [
+       0.45075307484153093,
+       0.2997678295562125,
+       0.024999895971502983
+      ],
+      "placement_error_xy_m": 0.0007880512876173087,
+      "placement_error_z_m": 1.0402849701801609e-07,
+      "within_tolerance": true,
+      "localization_error_m": 0.001390048877871042
+     },
+     "success": true
+    },
+    "end_time": 108.60700000000001
+   },
+   "final_ground_truth": [
+    0.45075307484153093,
+    0.2997678295562125,
+    0.024999895971502983
+   ],
+   "gt_placement_error_xy_m": 0.0007880512876173087,
+   "gt_success": true,
+   "category": "success",
+   "video": "data/runs/closed_loop/baseline_v1/trial02_nominal_blue_cube.mp4"
+  },
+  {
+   "trial": 3,
+   "scenario": "nominal",
+   "target_class": "red_cube",
+   "method": "baseline",
+   "scenario_detail": {},
+   "layout_world": {
+    "red_cube": [
+     0.5432354149575208,
+     -0.13981228052348904,
+     -1.258101063318555
+    ],
+    "green_cube": [
+     0.6121452289024221,
+     -0.009532950123327222,
+     -1.6078890438865578
+    ],
+    "blue_cube": [
+     0.3889617068241375,
+     -0.1583949044538296,
+     1.6156641105188756
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "red_cube": {
+     "estimate": [
+      0.5425934791564941,
+      -0.14071501791477203,
+      0.025620350651134917
+     ],
+     "ground_truth": [
+      0.5432354149575208,
+      -0.13981228052348904,
+      0.024999597623173497
+     ],
+     "error_m": 0.00126978371858496,
+     "error_xy_m": 0.0011077077097592929
+    },
+    "blue_cube": {
+     "estimate": [
+      0.3882652819156647,
+      -0.15935085713863373,
+      0.025685097477086513
+     ],
+     "ground_truth": [
+      0.3889617068241375,
+      -0.15839490445382956,
+      0.024999597623173497
+     ],
+     "error_m": 0.0013670271535124847,
+     "error_xy_m": 0.0011827312411218705
+    },
+    "green_cube": {
+     "estimate": [
+      0.6122440695762634,
+      -0.010401621460914612,
+      0.025592406822595802
+     ],
+     "ground_truth": [
+      0.612145228902422,
+      -0.009532950123327217,
+      0.024999597623173497
+     ],
+     "error_m": 0.0010563058830050244,
+     "error_xy_m": 0.0008742764846153135
+    }
+   },
+   "target_published": true,
+   "rejected_objects": {},
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.5432354149575208,
+     -0.13981228052348904,
+     0.024999597623173497
+    ],
+    "green_cube": [
+     0.612145228902422,
+     -0.009532950123327217,
+     0.024999597623173497
+    ],
+    "blue_cube": [
+     0.3889617068241375,
+     -0.15839490445382956,
+     0.024999597623173497
+    ]
+   },
+   "wall_time_s": 20.4807238329995,
+   "report": {
+    "target_class": "red_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       -1.9794650501131207e-16,
+       1.9794814052071555e-16
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.015316693,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.01043336799921235,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "close_gripper",
+      "type": "gripper",
+      "command": 0.045,
+      "finger_positions": [
+       0.0249789216560795,
+       0.025017308209474547
+      ]
+     },
+     {
+      "stage": "retreat_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.018155304998799693,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "move_pre_place",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.016470861,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.01020151600096142,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "open_gripper_release",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       6.021300824984608e-12,
+       6.067502889498931e-12
+      ]
+     },
+     {
+      "stage": "retreat_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.01039927199963131,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "return_home",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.004251239,
+      "error_code": 1,
+      "execution_success": true
+     }
+    ],
+    "success": true,
+    "grasp_assist": true,
+    "start_time": 116.66600000000001,
+    "target": {
+     "position": [
+      0.5425934791564941,
+      -0.14071501791477203,
+      0.025620350651134917
+     ],
+     "yaw": 0.313088275126604,
+     "confidence": 0.9705185294151306,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "grasp_detected": true,
+    "motion_success": true,
+    "verification": {
+     "target_class": "red_cube",
+     "expected_position": [
+      0.45,
+      0.3,
+      0.025
+     ],
+     "tolerance_xy_m": 0.04,
+     "tolerance_z_m": 0.03,
+     "checks": {
+      "gripper_open": true,
+      "target_observed": true,
+      "within_tolerance": true
+     },
+     "finger_positions": [
+      -2.0849608395617725e-15,
+      2.084144104435324e-15
+     ],
+     "observed_position": [
+      0.44998911023139954,
+      0.29877471923828125,
+      0.025658847612995105
+     ],
+     "placement_error_xy_m": 0.0012253291525538045,
+     "placement_error_z_m": 0.0006588476129951032,
+     "ground_truth": {
+      "position": [
+       0.4506861334980255,
+       0.2997755341754821,
+       0.02499961832609754
+      ],
+      "placement_error_xy_m": 0.0007219169505484649,
+      "placement_error_z_m": 3.816739024622984e-07,
+      "within_tolerance": true,
+      "localization_error_m": 0.0013863820633020713
+     },
+     "success": true
+    },
+    "end_time": 136.95000000000002
+   },
+   "final_ground_truth": [
+    0.4506861334980255,
+    0.2997755341754821,
+    0.02499961832609754
+   ],
+   "gt_placement_error_xy_m": 0.0007219169505484649,
+   "gt_success": true,
+   "category": "success",
+   "video": "data/runs/closed_loop/baseline_v1/trial03_nominal_red_cube.mp4"
+  },
+  {
+   "trial": 4,
+   "scenario": "nominal",
+   "target_class": "green_cube",
+   "method": "baseline",
+   "scenario_detail": {},
+   "layout_world": {
+    "green_cube": [
+     0.40015489643796653,
+     -0.12084955674782305,
+     -2.8952461921745196
+    ],
+    "red_cube": [
+     0.5705112326563504,
+     0.025222559092790975,
+     0.458835514993833
+    ],
+    "blue_cube": [
+     0.6389076779041931,
+     -0.21371381819050872,
+     1.2270769759309115
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "red_cube": {
+     "estimate": [
+      0.5698843002319336,
+      0.024337708950042725,
+      0.025609543469103088
+     ],
+     "ground_truth": [
+      0.5705112326563504,
+      0.025222559092790958,
+      0.024999597623173497
+     ],
+     "error_m": 0.0012442017420311966,
+     "error_xy_m": 0.0010844371996140208
+    },
+    "blue_cube": {
+     "estimate": [
+      0.6383035182952881,
+      -0.2145526111125946,
+      0.025580006507650487
+     ],
+     "ground_truth": [
+      0.6389076778607219,
+      -0.21371381831383565,
+      0.024999597621964798
+     ],
+     "error_m": 0.0011855195545995617,
+     "error_xy_m": 0.001033722467471342
+    },
+    "green_cube": {
+     "estimate": [
+      0.39945340156555176,
+      -0.12187772244215012,
+      0.025681857437542165
+     ],
+     "ground_truth": [
+      0.4001543134983307,
+      -0.12083657027953418,
+      0.02499912738563026
+     ],
+     "error_m": 0.0014287741903517787,
+     "error_xy_m": 0.0012550997423439096
+    }
+   },
+   "target_published": true,
+   "rejected_objects": {},
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.5705112326563504,
+     0.025222559092790958,
+     0.024999597623173497
+    ],
+    "green_cube": [
+     0.4001543134983307,
+     -0.12083657027953418,
+     0.02499912738563026
+    ],
+    "blue_cube": [
+     0.6389076778607219,
+     -0.21371381831383565,
+     0.024999597621964798
+    ]
+   },
+   "wall_time_s": 21.567938872001832,
+   "report": {
+    "target_class": "green_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       -1.149326511301198e-15,
+       1.1493308018223335e-15
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.015599476999999999,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010581441001704661,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "close_gripper",
+      "type": "gripper",
+      "command": 0.045,
+      "finger_positions": [
+       0.024975533468534816,
+       0.02502146482342437
+      ]
+     },
+     {
+      "stage": "retreat_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010439038000185974,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "move_pre_place",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.014018308,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010983767002471723,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "open_gripper_release",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       9.143910937191479e-12,
+       9.215122233314505e-12
+      ]
+     },
+     {
+      "stage": "retreat_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.013147130001016194,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "return_home",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.007641665000000001,
+      "error_code": 1,
+      "execution_success": true
+     }
+    ],
+    "success": true,
+    "grasp_assist": true,
+    "start_time": 144.364,
+    "target": {
+     "position": [
+      0.39945340156555176,
+      -0.12187772244215012,
+      0.025681857437542165
+     ],
+     "yaw": 0.2466975167189347,
+     "confidence": 0.9625388383865356,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "grasp_detected": true,
+    "motion_success": true,
+    "verification": {
+     "target_class": "green_cube",
+     "expected_position": [
+      0.45,
+      0.3,
+      0.025
+     ],
+     "tolerance_xy_m": 0.04,
+     "tolerance_z_m": 0.03,
+     "checks": {
+      "gripper_open": true,
+      "target_observed": true,
+      "within_tolerance": true
+     },
+     "finger_positions": [
+      2.2197937653488762e-16,
+      -2.2208211645962195e-16
+     ],
+     "observed_position": [
+      0.4504309594631195,
+      0.2987711429595947,
+      0.025659180993852136
+     ],
+     "placement_error_xy_m": 0.0013022348807361231,
+     "placement_error_z_m": 0.0006591809938521348,
+     "ground_truth": {
+      "position": [
+       0.4507280140201014,
+       0.29976743964883223,
+       0.02499989492191501
+      ],
+      "placement_error_xy_m": 0.0007642569792938881,
+      "placement_error_z_m": 1.0507808499010673e-07,
+      "within_tolerance": true,
+      "localization_error_m": 0.0012310591486438
+     },
+     "success": true
+    },
+    "end_time": 165.751
+   },
+   "final_ground_truth": [
+    0.4507280140201014,
+    0.29976743964883223,
+    0.02499989492191501
+   ],
+   "gt_placement_error_xy_m": 0.0007642569792938881,
+   "gt_success": true,
+   "category": "success",
+   "video": "data/runs/closed_loop/baseline_v1/trial04_nominal_green_cube.mp4"
+  },
+  {
+   "trial": 5,
+   "scenario": "nominal",
+   "target_class": "blue_cube",
+   "method": "baseline",
+   "scenario_detail": {},
+   "layout_world": {
+    "blue_cube": [
+     0.5461420594446561,
+     -0.0726555417302791,
+     -0.27517001889975923
+    ],
+    "red_cube": [
+     0.6271893675691387,
+     0.12068098040720687,
+     -0.16274494575641318
+    ],
+    "green_cube": [
+     0.5691702278066426,
+     -0.3478452033734736,
+     1.2660117077738722
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "green_cube": {
+     "estimate": [
+      0.5685377717018127,
+      -0.34871700406074524,
+      0.025609009693292405
+     ],
+     "ground_truth": [
+      0.5691702278066425,
+      -0.3478452033734735,
+      0.024999597623173497
+     ],
+     "error_m": 0.0012375056501165895,
+     "error_xy_m": 0.0010770502137151597
+    },
+    "blue_cube": {
+     "estimate": [
+      0.545506477355957,
+      -0.07353313267230988,
+      0.025620186734988247
+     ],
+     "ground_truth": [
+      0.5461420594446562,
+      -0.07265554173027912,
+      0.024999597623173497
+     ],
+     "error_m": 0.0012487038474805249,
+     "error_xy_m": 0.0010835730030826932
+    },
+    "red_cube": {
+     "estimate": [
+      0.6266874074935913,
+      0.11975672841072083,
+      0.025586507493131426
+     ],
+     "ground_truth": [
+      0.6271893675691386,
+      0.12068098040720686,
+      0.024999597623173497
+     ],
+     "error_m": 0.0012044371573086995,
+     "error_xy_m": 0.0010517631246872217
+    }
+   },
+   "target_published": true,
+   "rejected_objects": {},
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.6271893675691386,
+     0.12068098040720686,
+     0.024999597623173497
+    ],
+    "green_cube": [
+     0.5691702278066425,
+     -0.3478452033734735,
+     0.024999597623173497
+    ],
+    "blue_cube": [
+     0.5461420594446562,
+     -0.07265554173027912,
+     0.024999597623173497
+    ]
+   },
+   "wall_time_s": 19.67346438200184,
+   "report": {
+    "target_class": "blue_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       4.0128585668029287e-16,
+       -4.0132732562975653e-16
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.015701176,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010486781000508927,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "close_gripper",
+      "type": "gripper",
+      "command": 0.045,
+      "finger_positions": [
+       0.024976379797338386,
+       0.02502446117308229
+      ]
+     },
+     {
+      "stage": "retreat_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010771631998068187,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "move_pre_place",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.015490808,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.011417498000810156,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "open_gripper_release",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       8.13281623957452e-12,
+       8.196290263242492e-12
+      ]
+     },
+     {
+      "stage": "retreat_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.011924528000236023,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "return_home",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.01450648,
+      "error_code": 1,
+      "execution_success": true
+     }
+    ],
+    "success": true,
+    "grasp_assist": true,
+    "start_time": 173.36,
+    "target": {
+     "position": [
+      0.545506477355957,
+      -0.07353313267230988,
+      0.025620186734988247
+     ],
+     "yaw": -0.2752755155471682,
+     "confidence": 0.9662545919418335,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "grasp_detected": true,
+    "motion_success": true,
+    "verification": {
+     "target_class": "blue_cube",
+     "expected_position": [
+      0.45,
+      0.3,
+      0.025
+     ],
+     "tolerance_xy_m": 0.04,
+     "tolerance_z_m": 0.03,
+     "checks": {
+      "gripper_open": true,
+      "target_observed": true,
+      "within_tolerance": true
+     },
+     "finger_positions": [
+      -7.7779015053441e-16,
+      7.776600486454781e-16
+     ],
+     "observed_position": [
+      0.44998323917388916,
+      0.29876771569252014,
+      0.025661072930215564
+     ],
+     "placement_error_xy_m": 0.0012323982877921428,
+     "placement_error_z_m": 0.000661072930215563,
+     "ground_truth": {
+      "position": [
+       0.4506411587126948,
+       0.2997665324215236,
+       0.02499988016768917
+      ],
+      "placement_error_xy_m": 0.0006823427328432747,
+      "placement_error_z_m": 1.198323108311805e-07,
+      "within_tolerance": true,
+      "localization_error_m": 0.0013666268133242145
+     },
+     "success": true
+    },
+    "end_time": 192.80900000000003
+   },
+   "final_ground_truth": [
+    0.4506411587126948,
+    0.2997665324215236,
+    0.02499988016768917
+   ],
+   "gt_placement_error_xy_m": 0.0006823427328432747,
+   "gt_success": true,
+   "category": "success",
+   "video": "data/runs/closed_loop/baseline_v1/trial05_nominal_blue_cube.mp4"
+  },
+  {
+   "trial": 6,
+   "scenario": "nominal",
+   "target_class": "red_cube",
+   "method": "baseline",
+   "scenario_detail": {},
+   "layout_world": {
+    "red_cube": [
+     0.5635525219941308,
+     0.14634084791731605,
+     2.0227130892430845
+    ],
+    "green_cube": [
+     0.44391652559106926,
+     -0.17553053550324327,
+     1.0596762664594648
+    ],
+    "blue_cube": [
+     0.4054559650391597,
+     -0.31793922892468207,
+     -2.7711711122539993
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "green_cube": {
+     "estimate": [
+      0.44322800636291504,
+      -0.17648737132549286,
+      0.02566066195621209
+     ],
+     "ground_truth": [
+      0.44391652559106937,
+      -0.17553053550324327,
+      0.024999597623173497
+     ],
+     "error_m": 0.0013515175066176688,
+     "error_xy_m": 0.0011788102130021955
+    },
+    "red_cube": {
+     "estimate": [
+      0.562970757484436,
+      0.14544618129730225,
+      0.025612611699332842
+     ],
+     "ground_truth": [
+      0.5635525219941308,
+      0.14634084791731605,
+      0.024999597623173497
+     ],
+     "error_m": 0.001230717093111474,
+     "error_xy_m": 0.001067182414448093
+    },
+    "blue_cube": {
+     "estimate": [
+      0.40478143095970154,
+      -0.3189089298248291,
+      0.025678907577153617
+     ],
+     "ground_truth": [
+      0.4054559650391598,
+      -0.3179392289246822,
+      0.024999597623173497
+     ],
+     "error_m": 0.001362636442222519,
+     "error_xy_m": 0.0011812349724319763
+    }
+   },
+   "target_published": true,
+   "rejected_objects": {},
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.5635525219941308,
+     0.14634084791731605,
+     0.024999597623173497
+    ],
+    "green_cube": [
+     0.44391652559106937,
+     -0.17553053550324327,
+     0.024999597623173497
+    ],
+    "blue_cube": [
+     0.4054559650391598,
+     -0.3179392289246822,
+     0.024999597623173497
+    ]
+   },
+   "wall_time_s": 19.580154986997513,
+   "report": {
+    "target_class": "red_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       -5.617079799316874e-16,
+       5.617315365956552e-16
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.014230372,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010487319003004814,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "close_gripper",
+      "type": "gripper",
+      "command": 0.045,
+      "finger_positions": [
+       0.024965345550305454,
+       0.025032209649370373
+      ]
+     },
+     {
+      "stage": "retreat_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.011096404999989318,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "move_pre_place",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.015885439,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.011627982999925734,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "open_gripper_release",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       3.202610908191868e-11,
+       3.2260844660263756e-11
+      ]
+     },
+     {
+      "stage": "retreat_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.01363075599874719,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "return_home",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.015583331,
+      "error_code": 1,
+      "execution_success": true
+     }
+    ],
+    "success": true,
+    "grasp_assist": true,
+    "start_time": 200.36200000000002,
+    "target": {
+     "position": [
+      0.562970757484436,
+      0.14544618129730225,
+      0.025612611699332842
+     ],
+     "yaw": 0.4522606794783463,
+     "confidence": 0.9754213690757751,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "grasp_detected": true,
+    "motion_success": true,
+    "verification": {
+     "target_class": "red_cube",
+     "expected_position": [
+      0.45,
+      0.3,
+      0.025
+     ],
+     "tolerance_xy_m": 0.04,
+     "tolerance_z_m": 0.03,
+     "checks": {
+      "gripper_open": true,
+      "target_observed": true,
+      "within_tolerance": true
+     },
+     "finger_positions": [
+      1.3965315014804223e-15,
+      -1.3966233165877883e-15
+     ],
+     "observed_position": [
+      0.45000141859054565,
+      0.29876846075057983,
+      0.02565701401828171
+     ],
+     "placement_error_xy_m": 0.0012315400664458687,
+     "placement_error_z_m": 0.0006570140182817069,
+     "ground_truth": {
+      "position": [
+       0.45068030512099433,
+       0.2997653393142144,
+       0.02499922141942923
+      ],
+      "placement_error_xy_m": 0.0007196392812405797,
+      "placement_error_z_m": 7.785805707719029e-07,
+      "within_tolerance": true,
+      "localization_error_m": 0.0013738067167414218
+     },
+     "success": true
+    },
+    "end_time": 219.72000000000003
+   },
+   "final_ground_truth": [
+    0.45068030512099433,
+    0.2997653393142144,
+    0.02499922141942923
+   ],
+   "gt_placement_error_xy_m": 0.0007196392812405797,
+   "gt_success": true,
+   "category": "success",
+   "video": "data/runs/closed_loop/baseline_v1/trial06_nominal_red_cube.mp4"
+  },
+  {
+   "trial": 7,
+   "scenario": "nominal",
+   "target_class": "green_cube",
+   "method": "baseline",
+   "scenario_detail": {},
+   "layout_world": {
+    "green_cube": [
+     0.6035168861959319,
+     -0.31144968233009734,
+     -1.5857827686656245
+    ],
+    "red_cube": [
+     0.4790134020339649,
+     0.0818536462869387,
+     -2.6352854058556696
+    ],
+    "blue_cube": [
+     0.4982318423132792,
+     -0.08879684815366018,
+     2.4088716253076
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "red_cube": {
+     "estimate": [
+      0.4784807860851288,
+      0.0809817910194397,
+      0.025646988213860376
+     ],
+     "ground_truth": [
+      0.47901340203396486,
+      0.08185364628693868,
+      0.024999597623173497
+     ],
+     "error_m": 0.0012095147511833792,
+     "error_xy_m": 0.0010216708650148958
+    },
+    "green_cube": {
+     "estimate": [
+      0.6033716201782227,
+      -0.31230318546295166,
+      0.025594657867717786
+     ],
+     "ground_truth": [
+      0.6035168861959318,
+      -0.31144968233009734,
+      0.024999597623173497
+     ],
+     "error_m": 0.0010505553333024947,
+     "error_xy_m": 0.0008657769999793286
+    },
+    "blue_cube": {
+     "estimate": [
+      0.4977166950702667,
+      -0.08972799777984619,
+      0.025639237244176917
+     ],
+     "ground_truth": [
+      0.49823184231327927,
+      -0.08879684815366017,
+      0.024999597623173497
+     ],
+     "error_m": 0.0012415937955254138,
+     "error_xy_m": 0.0010641505101863199
+    }
+   },
+   "target_published": true,
+   "rejected_objects": {},
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.47901340203396486,
+     0.08185364628693868,
+     0.024999597623173497
+    ],
+    "green_cube": [
+     0.6035168861959318,
+     -0.31144968233009734,
+     0.024999597623173497
+    ],
+    "blue_cube": [
+     0.49823184231327927,
+     -0.08879684815366017,
+     0.024999597623173497
+    ]
+   },
+   "wall_time_s": 20.516018250000343,
+   "report": {
+    "target_class": "green_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       1.55087273582649e-15,
+       -1.5508417785902182e-15
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.014836039,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.012016657998174196,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "close_gripper",
+      "type": "gripper",
+      "command": 0.045,
+      "finger_positions": [
+       0.0249587538301267,
+       0.02503402649239351
+      ]
+     },
+     {
+      "stage": "retreat_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010220064999884926,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "move_pre_place",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.014661681999999999,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.01023226699908264,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "open_gripper_release",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       3.546581029826333e-11,
+       3.573283293721494e-11
+      ]
+     },
+     {
+      "stage": "retreat_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.01039163300083601,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "return_home",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.015882772,
+      "error_code": 1,
+      "execution_success": true
+     }
+    ],
+    "success": true,
+    "grasp_assist": true,
+    "start_time": 227.454,
+    "target": {
+     "position": [
+      0.6033716201782227,
+      -0.31230318546295166,
+      0.025594657867717786
+     ],
+     "yaw": -0.014341921418403738,
+     "confidence": 0.9780228734016418,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "grasp_detected": true,
+    "motion_success": true,
+    "verification": {
+     "target_class": "green_cube",
+     "expected_position": [
+      0.45,
+      0.3,
+      0.025
+     ],
+     "tolerance_xy_m": 0.04,
+     "tolerance_z_m": 0.03,
+     "checks": {
+      "gripper_open": true,
+      "target_observed": true,
+      "within_tolerance": true
+     },
+     "finger_positions": [
+      3.9156599539008595e-17,
+      -3.9710295860427813e-17
+     ],
+     "observed_position": [
+      0.4495398700237274,
+      0.298766165971756,
+      0.02565926433906631
+     ],
+     "placement_error_xy_m": 0.0013168393995918607,
+     "placement_error_z_m": 0.0006592643390663094,
+     "ground_truth": {
+      "position": [
+       0.4501473878647044,
+       0.2997564267863533,
+       0.024999221078082834
+      ],
+      "placement_error_xy_m": 0.0002846947366360968,
+      "placement_error_z_m": 7.789219171674966e-07,
+      "within_tolerance": true,
+      "localization_error_m": 0.001336170466071568
+     },
+     "success": true
+    },
+    "end_time": 247.723
+   },
+   "final_ground_truth": [
+    0.4501473878647044,
+    0.2997564267863533,
+    0.024999221078082834
+   ],
+   "gt_placement_error_xy_m": 0.0002846947366360968,
+   "gt_success": true,
+   "category": "success",
+   "video": "data/runs/closed_loop/baseline_v1/trial07_nominal_green_cube.mp4"
+  },
+  {
+   "trial": 8,
+   "scenario": "nominal",
+   "target_class": "blue_cube",
+   "method": "baseline",
+   "scenario_detail": {},
+   "layout_world": {
+    "blue_cube": [
+     0.6203623464857947,
+     0.07791176894021307,
+     -1.392221511826775
+    ],
+    "red_cube": [
+     0.48704785067986056,
+     -0.18985128237423884,
+     2.413954726975623
+    ],
+    "green_cube": [
+     0.6660512973081172,
+     -0.30001191993071225,
+     -2.034384011074537
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "red_cube": {
+     "estimate": [
+      0.4863814413547516,
+      -0.19078171253204346,
+      0.025645229287924683
+     ],
+     "ground_truth": [
+      0.48704785067986056,
+      -0.18985128237423887,
+      0.024999597623173497
+     ],
+     "error_m": 0.0013140174708404185,
+     "error_xy_m": 0.0011444656688361005
+    },
+    "blue_cube": {
+     "estimate": [
+      0.6198012828826904,
+      0.07699552923440933,
+      0.02558776613021789
+     ],
+     "ground_truth": [
+      0.6203623464857946,
+      0.07791176894021307,
+      0.024999597623173497
+     ],
+     "error_m": 0.0012248386660692724,
+     "error_xy_m": 0.0010743777572248623
+    },
+    "green_cube": {
+     "estimate": [
+      0.6654958724975586,
+      -0.30082061886787415,
+      0.025569339827406293
+     ],
+     "ground_truth": [
+      0.6660512973081172,
+      -0.30001191993071225,
+      0.024999597623173497
+     ],
+     "error_m": 0.001134502917772748,
+     "error_xy_m": 0.0009810660992771252
+    }
+   },
+   "target_published": true,
+   "rejected_objects": {},
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.48704785067986056,
+     -0.18985128237423887,
+     0.024999597623173497
+    ],
+    "green_cube": [
+     0.6660512973081172,
+     -0.30001191993071225,
+     0.024999597623173497
+    ],
+    "blue_cube": [
+     0.6203623464857946,
+     0.07791176894021307,
+     0.024999597623173497
+    ]
+   },
+   "wall_time_s": 19.523718754000583,
+   "report": {
+    "target_class": "blue_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       7.252854605144766e-16,
+       -7.253027071534331e-16
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.015976787,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.01616563499919721,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "close_gripper",
+      "type": "gripper",
+      "command": 0.045,
+      "finger_positions": [
+       0.024967933910440367,
+       0.025026136684686888
+      ]
+     },
+     {
+      "stage": "retreat_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.014535323000018252,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "move_pre_place",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.018857724,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.04104916199867148,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "open_gripper_release",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       1.2917955186492741e-11,
+       1.3021579468233566e-11
+      ]
+     },
+     {
+      "stage": "retreat_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010261821997119114,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "return_home",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.015256285999999999,
+      "error_code": 1,
+      "execution_success": true
+     }
+    ],
+    "success": true,
+    "grasp_assist": true,
+    "start_time": 255.15200000000002,
+    "target": {
+     "position": [
+      0.6198012828826904,
+      0.07699552923440933,
+      0.02558776613021789
+     ],
+     "yaw": 0.17907371472655897,
+     "confidence": 0.9839959740638733,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "grasp_detected": true,
+    "motion_success": true,
+    "verification": {
+     "target_class": "blue_cube",
+     "expected_position": [
+      0.45,
+      0.3,
+      0.025
+     ],
+     "tolerance_xy_m": 0.04,
+     "tolerance_z_m": 0.03,
+     "checks": {
+      "gripper_open": true,
+      "target_observed": true,
+      "within_tolerance": true
+     },
+     "finger_positions": [
+      -2.1243569981104894e-15,
+      2.1227965731463243e-15
+     ],
+     "observed_position": [
+      0.44996050000190735,
+      0.2987641990184784,
+      0.025660037581314132
+     ],
+     "placement_error_xy_m": 0.0012364320910503168,
+     "placement_error_z_m": 0.000660037581314131,
+     "ground_truth": {
+      "position": [
+       0.4505733505923469,
+       0.29975484634351135,
+       0.024999895968656927
+      ],
+      "placement_error_xy_m": 0.0006235633223933653,
+      "placement_error_z_m": 1.0403134307473971e-07,
+      "within_tolerance": true,
+      "localization_error_m": 0.001338937981221941
+     },
+     "success": true
+    },
+    "end_time": 274.46700000000004
+   },
+   "final_ground_truth": [
+    0.4505733505923469,
+    0.29975484634351135,
+    0.024999895968656927
+   ],
+   "gt_placement_error_xy_m": 0.0006235633223933653,
+   "gt_success": true,
+   "category": "success",
+   "video": "data/runs/closed_loop/baseline_v1/trial08_nominal_blue_cube.mp4"
+  },
+  {
+   "trial": 9,
+   "scenario": "nominal",
+   "target_class": "red_cube",
+   "method": "baseline",
+   "scenario_detail": {},
+   "layout_world": {
+    "red_cube": [
+     0.4265457660504468,
+     -0.2563318756491436,
+     -0.09448195177928564
+    ],
+    "green_cube": [
+     0.3513508891170711,
+     -0.1579583544035762,
+     -0.8215040297540881
+    ],
+    "blue_cube": [
+     0.5368926038231093,
+     0.12514190052830054,
+     1.1969069476276823
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "blue_cube": {
+     "estimate": [
+      0.5362672209739685,
+      0.12425240874290466,
+      0.02562307424990256
+     ],
+     "ground_truth": [
+      0.5368926038231094,
+      0.12514190052830054,
+      0.024999597623173497
+     ],
+     "error_m": 0.0012534043435236011,
+     "error_xy_m": 0.001087335893036912
+    },
+    "red_cube": {
+     "estimate": [
+      0.42591342329978943,
+      -0.25727877020835876,
+      0.025668995682584073
+     ],
+     "ground_truth": [
+      0.42654576605044675,
+      -0.25633187564914356,
+      0.024999597623173497
+     ],
+     "error_m": 0.0013208180883539076,
+     "error_xy_m": 0.0011386248989813225
+    },
+    "green_cube": {
+     "estimate": [
+      0.35068604350090027,
+      -0.15896712243556976,
+      0.025700857691953315
+     ],
+     "ground_truth": [
+      0.351350889117071,
+      -0.1579583544035762,
+      0.024999597623173497
+     ],
+     "error_m": 0.00139692459344759,
+     "error_xy_m": 0.001208152571372358
+    }
+   },
+   "target_published": true,
+   "rejected_objects": {},
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.42654576605044675,
+     -0.25633187564914356,
+     0.024999597623173497
+    ],
+    "green_cube": [
+     0.351350889117071,
+     -0.1579583544035762,
+     0.024999597623173497
+    ],
+    "blue_cube": [
+     0.5368926038231094,
+     0.12514190052830054,
+     0.024999597623173497
+    ]
+   },
+   "wall_time_s": 20.631851504000224,
+   "report": {
+    "target_class": "red_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       -6.050278274442679e-16,
+       6.050053432618362e-16
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.015133186,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010334252001484856,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "close_gripper",
+      "type": "gripper",
+      "command": 0.045,
+      "finger_positions": [
+       0.0249714555919685,
+       0.024995191648084072
+      ]
+     },
+     {
+      "stage": "retreat_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.01044161699974211,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "move_pre_place",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.014291649,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010472142002981855,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "open_gripper_release",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       1.5359879521486175e-11,
+       1.5478401108981665e-11
+      ]
+     },
+     {
+      "stage": "retreat_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010651764998328872,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "return_home",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.015222763,
+      "error_code": 1,
+      "execution_success": true
+     }
+    ],
+    "success": true,
+    "grasp_assist": true,
+    "start_time": 282.153,
+    "target": {
+     "position": [
+      0.42591342329978943,
+      -0.25727877020835876,
+      0.025668995682584073
+     ],
+     "yaw": -0.09381211308496783,
+     "confidence": 0.9762117266654968,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "grasp_detected": true,
+    "motion_success": true,
+    "verification": {
+     "target_class": "red_cube",
+     "expected_position": [
+      0.45,
+      0.3,
+      0.025
+     ],
+     "tolerance_xy_m": 0.04,
+     "tolerance_z_m": 0.03,
+     "checks": {
+      "gripper_open": true,
+      "target_observed": true,
+      "within_tolerance": true
+     },
+     "finger_positions": [
+      -6.406322759988318e-15,
+      6.3896337062268315e-15
+     ],
+     "observed_position": [
+      0.4499959945678711,
+      0.29876282811164856,
+      0.025658847612995105
+     ],
+     "placement_error_xy_m": 0.0012371783722703775,
+     "placement_error_z_m": 0.0006588476129951032,
+     "ground_truth": {
+      "position": [
+       0.4506260218156727,
+       0.2997800967919145,
+       0.02499914535066672
+      ],
+      "placement_error_xy_m": 0.0006635214650818848,
+      "placement_error_z_m": 8.546493332831084e-07,
+      "within_tolerance": true,
+      "localization_error_m": 0.0013663736589028615
+     },
+     "success": true
+    },
+    "end_time": 302.571
+   },
+   "final_ground_truth": [
+    0.4506260218156727,
+    0.2997800967919145,
+    0.02499914535066672
+   ],
+   "gt_placement_error_xy_m": 0.0006635214650818848,
+   "gt_success": true,
+   "category": "success",
+   "video": "data/runs/closed_loop/baseline_v1/trial09_nominal_red_cube.mp4"
+  },
+  {
+   "trial": 10,
+   "scenario": "nominal",
+   "target_class": "green_cube",
+   "method": "baseline",
+   "scenario_detail": {},
+   "layout_world": {
+    "green_cube": [
+     0.5201121729133569,
+     -0.052675842813162344,
+     1.1070977691705384
+    ],
+    "red_cube": [
+     0.36781765476385075,
+     0.09675249533071467,
+     1.7591001904629486
+    ],
+    "blue_cube": [
+     0.6385893507643773,
+     0.04287275423418002,
+     -0.676203270963387
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "blue_cube": {
+     "estimate": [
+      0.6381093263626099,
+      0.042199477553367615,
+      0.025580075448209193
+     ],
+     "ground_truth": [
+      0.6385893507643773,
+      0.042872754234180036,
+      0.024999597623173497
+     ],
+     "error_m": 0.001010286801149125,
+     "error_xy_m": 0.0008268766021710616
+    },
+    "red_cube": {
+     "estimate": [
+      0.367122620344162,
+      0.09573516249656677,
+      0.025694556501412967
+     ],
+     "ground_truth": [
+      0.36781765476385075,
+      0.09675249533071469,
+      0.024999597623173497
+     ],
+     "error_m": 0.0014145694689308788,
+     "error_xy_m": 0.0012320872290497644
+    },
+    "green_cube": {
+     "estimate": [
+      0.5194886922836304,
+      -0.05355150252580643,
+      0.0256303652086314
+     ],
+     "ground_truth": [
+      0.5201121729133569,
+      -0.052675842813162316,
+      0.024999597623173497
+     ],
+     "error_m": 0.0012463449662338734,
+     "error_xy_m": 0.0010749455930381426
+    }
+   },
+   "target_published": true,
+   "rejected_objects": {},
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.36781765476385075,
+     0.09675249533071469,
+     0.024999597623173497
+    ],
+    "green_cube": [
+     0.5201121729133569,
+     -0.052675842813162316,
+     0.024999597623173497
+    ],
+    "blue_cube": [
+     0.6385893507643773,
+     0.042872754234180036,
+     0.024999597623173497
+    ]
+   },
+   "wall_time_s": 19.44707757699871,
+   "report": {
+    "target_class": "green_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       -1.2702028912775436e-15,
+       1.27021372226378e-15
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.015992974,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.01035793799746898,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "close_gripper",
+      "type": "gripper",
+      "command": 0.045,
+      "finger_positions": [
+       0.024986429563506378,
+       0.025014410765489284
+      ]
+     },
+     {
+      "stage": "retreat_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010901345001911977,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "move_pre_place",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.023073851,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.011329414002830163,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "open_gripper_release",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       1.0053694237118746e-11,
+       1.013224479677899e-11
+      ]
+     },
+     {
+      "stage": "retreat_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.013860934999684105,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "return_home",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.015651674,
+      "error_code": 1,
+      "execution_success": true
+     }
+    ],
+    "success": true,
+    "grasp_assist": true,
+    "start_time": 310.57,
+    "target": {
+     "position": [
+      0.5194886922836304,
+      -0.05355150252580643,
+      0.0256303652086314
+     ],
+     "yaw": -0.46377558882060366,
+     "confidence": 0.9735729098320007,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "grasp_detected": true,
+    "motion_success": true,
+    "verification": {
+     "target_class": "green_cube",
+     "expected_position": [
+      0.45,
+      0.3,
+      0.025
+     ],
+     "tolerance_xy_m": 0.04,
+     "tolerance_z_m": 0.03,
+     "checks": {
+      "gripper_open": true,
+      "target_observed": true,
+      "within_tolerance": true
+     },
+     "finger_positions": [
+      -4.1248522335294445e-15,
+      4.118930296147444e-15
+     ],
+     "observed_position": [
+      0.4499821960926056,
+      0.2987731099128723,
+      0.025658347541709613
+     ],
+     "placement_error_xy_m": 0.0012270192602443783,
+     "placement_error_z_m": 0.0006583475417096113,
+     "ground_truth": {
+      "position": [
+       0.45066569531151096,
+       0.2997756939475092,
+       0.024999603011795712
+      ],
+      "placement_error_xy_m": 0.0007024695388069611,
+      "placement_error_z_m": 3.9698820428896164e-07,
+      "within_tolerance": true,
+      "localization_error_m": 0.0013806847158002785
+     },
+     "success": true
+    },
+    "end_time": 329.8
+   },
+   "final_ground_truth": [
+    0.45066569531151096,
+    0.2997756939475092,
+    0.024999603011795712
+   ],
+   "gt_placement_error_xy_m": 0.0007024695388069611,
+   "gt_success": true,
+   "category": "success",
+   "video": "data/runs/closed_loop/baseline_v1/trial10_nominal_green_cube.mp4"
+  },
+  {
+   "trial": 11,
+   "scenario": "nominal",
+   "target_class": "blue_cube",
+   "method": "baseline",
+   "scenario_detail": {},
+   "layout_world": {
+    "blue_cube": [
+     0.48166301466569006,
+     -0.32512534033352813,
+     0.8437662260239751
+    ],
+    "red_cube": [
+     0.35007698302744766,
+     -0.29982958589190317,
+     -2.5040732272279524
+    ],
+    "green_cube": [
+     0.6385296845333606,
+     -0.054543436472106244,
+     -2.2082224267843396
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "green_cube": {
+     "estimate": [
+      0.6381740570068359,
+      -0.05520842224359512,
+      0.025581236840621656
+     ],
+     "ground_truth": [
+      0.6385296845333606,
+      -0.05454343647210621,
+      0.024999597623173497
+     ],
+     "error_m": 0.0009523556022717759,
+     "error_xy_m": 0.000754106765587427
+    },
+    "red_cube": {
+     "estimate": [
+      0.34936776757240295,
+      -0.3008275032043457,
+      0.025701844519971255
+     ],
+     "ground_truth": [
+      0.35007698302744766,
+      -0.2998295858919031,
+      0.024999597623173497
+     ],
+     "error_m": 0.00141137387966796,
+     "error_xy_m": 0.00122426529973977
+    },
+    "blue_cube": {
+     "estimate": [
+      0.48101022839546204,
+      -0.3260314464569092,
+      0.025646210988470218
+     ],
+     "ground_truth": [
+      0.48166301466569,
+      -0.32512534033352813,
+      0.024999597623173497
+     ],
+     "error_m": 0.0012904522717276752,
+     "error_xy_m": 0.0011167623836012596
+    }
+   },
+   "target_published": true,
+   "rejected_objects": {},
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.35007698302744766,
+     -0.2998295858919031,
+     0.024999597623173497
+    ],
+    "green_cube": [
+     0.6385296845333606,
+     -0.05454343647210621,
+     0.024999597623173497
+    ],
+    "blue_cube": [
+     0.48166301466569,
+     -0.32512534033352813,
+     0.024999597623173497
+    ]
+   },
+   "wall_time_s": 20.151133459999983,
+   "report": {
+    "target_class": "blue_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       -5.344302945492332e-16,
+       5.344687044003602e-16
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.015867532,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.014102835997618968,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "close_gripper",
+      "type": "gripper",
+      "command": 0.045,
+      "finger_positions": [
+       0.024985434132106795,
+       0.025015406605404703
+      ]
+     },
+     {
+      "stage": "retreat_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010368267001467757,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "move_pre_place",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.014429765,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.013616126001579687,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "open_gripper_release",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       1.2454454589469471e-11,
+       1.2551930670009838e-11
+      ]
+     },
+     {
+      "stage": "retreat_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010779192001791671,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "return_home",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.014778949,
+      "error_code": 1,
+      "execution_success": true
+     }
+    ],
+    "success": true,
+    "grasp_assist": true,
+    "start_time": 337.567,
+    "target": {
+     "position": [
+      0.48101022839546204,
+      -0.3260314464569092,
+      0.025646210988470218
+     ],
+     "yaw": -0.7270307270506174,
+     "confidence": 0.9722191095352173,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "grasp_detected": true,
+    "motion_success": true,
+    "verification": {
+     "target_class": "blue_cube",
+     "expected_position": [
+      0.45,
+      0.3,
+      0.025
+     ],
+     "tolerance_xy_m": 0.04,
+     "tolerance_z_m": 0.03,
+     "checks": {
+      "gripper_open": true,
+      "target_observed": true,
+      "within_tolerance": true
+     },
+     "finger_positions": [
+      -2.308972711758642e-15,
+      2.3056579183333444e-15
+     ],
+     "observed_position": [
+      0.44974932074546814,
+      0.29877209663391113,
+      0.025661347969422564
+     ],
+     "placement_error_xy_m": 0.0012532305315084685,
+     "placement_error_z_m": 0.0006613479694225627,
+     "ground_truth": {
+      "position": [
+       0.4504010155871397,
+       0.2997738117421625,
+       0.024999880137906882
+      ],
+      "placement_error_xy_m": 0.0004604070254812982,
+      "placement_error_z_m": 1.198620931189276e-07,
+      "within_tolerance": true,
+      "localization_error_m": 0.0013658986114973566
+     },
+     "success": true
+    },
+    "end_time": 357.49800000000005
+   },
+   "final_ground_truth": [
+    0.4504010155871397,
+    0.2997738117421625,
+    0.024999880137906882
+   ],
+   "gt_placement_error_xy_m": 0.0004604070254812982,
+   "gt_success": true,
+   "category": "success",
+   "video": "data/runs/closed_loop/baseline_v1/trial11_nominal_blue_cube.mp4"
+  },
+  {
+   "trial": 12,
+   "scenario": "nominal",
+   "target_class": "red_cube",
+   "method": "baseline",
+   "scenario_detail": {},
+   "layout_world": {
+    "red_cube": [
+     0.43324505966383553,
+     -0.19588354059153817,
+     -0.8534862809337072
+    ],
+    "green_cube": [
+     0.3905379361515243,
+     0.06993657103684592,
+     3.098255775945323
+    ],
+    "blue_cube": [
+     0.37834193831353463,
+     -0.3258405631234707,
+     -0.9887481890282026
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "red_cube": {
+     "estimate": [
+      0.4325687885284424,
+      -0.19685029983520508,
+      0.02566835469253468
+     ],
+     "ground_truth": [
+      0.4332450596638356,
+      -0.19588354059153812,
+      0.024999597623173497
+     ],
+     "error_m": 0.0013561718554822172,
+     "error_xy_m": 0.0011798161228689505
+    },
+    "blue_cube": {
+     "estimate": [
+      0.3777080178260803,
+      -0.32684892416000366,
+      0.025689065990027536
+     ],
+     "ground_truth": [
+      0.3783419383135346,
+      -0.3258405631234707,
+      0.024999597623173497
+     ],
+     "error_m": 0.0013762317367741641,
+     "error_xy_m": 0.0011910697563165882
+    },
+    "green_cube": {
+     "estimate": [
+      0.3899890184402466,
+      0.06878770142793655,
+      0.025684848312569515
+     ],
+     "ground_truth": [
+      0.39053793615152427,
+      0.06993657103684593,
+      0.024999597623173497
+     ],
+     "error_m": 0.0014459531594583682,
+     "error_xy_m": 0.0012732682482611117
+    }
+   },
+   "target_published": true,
+   "rejected_objects": {},
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.4332450596638356,
+     -0.19588354059153812,
+     0.024999597623173497
+    ],
+    "green_cube": [
+     0.39053793615152427,
+     0.06993657103684593,
+     0.024999597623173497
+    ],
+    "blue_cube": [
+     0.3783419383135346,
+     -0.3258405631234707,
+     0.024999597623173497
+    ]
+   },
+   "wall_time_s": 22.767251664998184,
+   "report": {
+    "target_class": "red_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       2.2159456957147666e-16,
+       -2.2159964612991975e-16
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.014751209000000001,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.01202087300043786,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "close_gripper",
+      "type": "gripper",
+      "command": 0.045,
+      "finger_positions": [
+       0.0249747979631221,
+       0.025026041441616603
+      ]
+     },
+     {
+      "stage": "retreat_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.022630671999650076,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "move_pre_place",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.016142506,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.011524140001711203,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "open_gripper_release",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       1.2263787449720153e-11,
+       1.2363521267103743e-11
+      ]
+     },
+     {
+      "stage": "retreat_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.016862883003341267,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "return_home",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.005273264,
+      "error_code": 1,
+      "execution_success": true
+     }
+    ],
+    "success": true,
+    "grasp_assist": true,
+    "start_time": 364.745,
+    "target": {
+     "position": [
+      0.4325687885284424,
+      -0.19685029983520508,
+      0.02566835469253468
+     ],
+     "yaw": 0.7174275013178464,
+     "confidence": 0.9870354533195496,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "grasp_detected": true,
+    "motion_success": true,
+    "verification": {
+     "target_class": "red_cube",
+     "expected_position": [
+      0.45,
+      0.3,
+      0.025
+     ],
+     "tolerance_xy_m": 0.04,
+     "tolerance_z_m": 0.03,
+     "checks": {
+      "gripper_open": true,
+      "target_observed": true,
+      "within_tolerance": true
+     },
+     "finger_positions": [
+      -6.966134828166119e-16,
+      6.959984344320017e-16
+     ],
+     "observed_position": [
+      0.4507376253604889,
+      0.2987726628780365,
+      0.025658514232138184
+     ],
+     "placement_error_xy_m": 0.0014319384006953558,
+     "placement_error_z_m": 0.0006585142321381826,
+     "ground_truth": {
+      "position": [
+       0.45110303109366395,
+       0.2997560995406491,
+       0.024999618294880843
+      ],
+      "placement_error_xy_m": 0.0011296747441901394,
+      "placement_error_z_m": 3.8170511915819327e-07,
+      "within_tolerance": true,
+      "localization_error_m": 0.0012388756496686838
+     },
+     "success": true
+    },
+    "end_time": 387.307
+   },
+   "final_ground_truth": [
+    0.45110303109366395,
+    0.2997560995406491,
+    0.024999618294880843
+   ],
+   "gt_placement_error_xy_m": 0.0011296747441901394,
+   "gt_success": true,
+   "category": "success",
+   "video": "data/runs/closed_loop/baseline_v1/trial12_nominal_red_cube.mp4"
+  },
+  {
+   "trial": 13,
+   "scenario": "nominal",
+   "target_class": "green_cube",
+   "method": "baseline",
+   "scenario_detail": {},
+   "layout_world": {
+    "green_cube": [
+     0.43736977426666945,
+     0.05929335040442707,
+     -2.127243947918631
+    ],
+    "red_cube": [
+     0.5243249403639012,
+     -0.3023006543834819,
+     0.2712603519778005
+    ],
+    "blue_cube": [
+     0.35892402216931557,
+     -0.10010199630269756,
+     3.006511977719023
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "red_cube": {
+     "estimate": [
+      0.5236595869064331,
+      -0.3031913936138153,
+      0.025628312000060903
+     ],
+     "ground_truth": [
+      0.5243249403639012,
+      -0.3023006543834819,
+      0.024999597623173497
+     ],
+     "error_m": 0.001277260101750852,
+     "error_xy_m": 0.0011118055584587072
+    },
+    "green_cube": {
+     "estimate": [
+      0.43669697642326355,
+      0.0583399273455143,
+      0.025666246745946107
+     ],
+     "ground_truth": [
+      0.43736977426666956,
+      0.05929335040442707,
+      0.024999597623173497
+     ],
+     "error_m": 0.0013439097887328086,
+     "error_xy_m": 0.0011669072231151763
+    },
+    "blue_cube": {
+     "estimate": [
+      0.35831815004348755,
+      -0.10108359158039093,
+      0.025698339631620805
+     ],
+     "ground_truth": [
+      0.35892402216931557,
+      -0.10010199630269755,
+      0.024999597623173497
+     ],
+     "error_m": 0.0013486477362210992,
+     "error_xy_m": 0.0011535208372826726
+    }
+   },
+   "target_published": true,
+   "rejected_objects": {},
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.5243249403639012,
+     -0.3023006543834819,
+     0.024999597623173497
+    ],
+    "green_cube": [
+     0.43736977426666956,
+     0.05929335040442707,
+     0.024999597623173497
+    ],
+    "blue_cube": [
+     0.35892402216931557,
+     -0.10010199630269755,
+     0.024999597623173497
+    ]
+   },
+   "wall_time_s": 19.069098985000892,
+   "report": {
+    "target_class": "green_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       7.387415409143549e-17,
+       -7.39110652200828e-17
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.014616692,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.01073746600013692,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "close_gripper",
+      "type": "gripper",
+      "command": 0.045,
+      "finger_positions": [
+       0.024982166254819808,
+       0.025018673675727274
+      ]
+     },
+     {
+      "stage": "retreat_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.011402577998524066,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "move_pre_place",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.015552245,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010721954000473488,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "open_gripper_release",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       7.27278155820694e-12,
+       7.34024482284516e-12
+      ]
+     },
+     {
+      "stage": "retreat_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010230325999145862,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "return_home",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.015095051,
+      "error_code": 1,
+      "execution_success": true
+     }
+    ],
+    "success": true,
+    "grasp_assist": true,
+    "start_time": 394.952,
+    "target": {
+     "position": [
+      0.43669697642326355,
+      0.0583399273455143,
+      0.025666246745946107
+     ],
+     "yaw": -0.5565351540637449,
+     "confidence": 0.973292887210846,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "grasp_detected": true,
+    "motion_success": true,
+    "verification": {
+     "target_class": "green_cube",
+     "expected_position": [
+      0.45,
+      0.3,
+      0.025
+     ],
+     "tolerance_xy_m": 0.04,
+     "tolerance_z_m": 0.03,
+     "checks": {
+      "gripper_open": true,
+      "target_observed": true,
+      "within_tolerance": true
+     },
+     "finger_positions": [
+      1.2467103482670535e-15,
+      -1.2468935325389127e-15
+     ],
+     "observed_position": [
+      0.45006632804870605,
+      0.29875415563583374,
+      0.025660097791208945
+     ],
+     "placement_error_xy_m": 0.0012476087486748223,
+     "placement_error_z_m": 0.000660097791208944,
+     "ground_truth": {
+      "position": [
+       0.45072439455592556,
+       0.299738852984284,
+       0.024999880096434057
+      ],
+      "placement_error_xy_m": 0.0007700293737721573,
+      "placement_error_z_m": 1.1990356594410168e-07,
+      "within_tolerance": true,
+      "localization_error_m": 0.0013559379781033088
+     },
+     "success": true
+    },
+    "end_time": 413.83000000000004
+   },
+   "final_ground_truth": [
+    0.45072439455592556,
+    0.299738852984284,
+    0.024999880096434057
+   ],
+   "gt_placement_error_xy_m": 0.0007700293737721573,
+   "gt_success": true,
+   "category": "success",
+   "video": "data/runs/closed_loop/baseline_v1/trial13_nominal_green_cube.mp4"
+  },
+  {
+   "trial": 14,
+   "scenario": "nominal",
+   "target_class": "blue_cube",
+   "method": "baseline",
+   "scenario_detail": {},
+   "layout_world": {
+    "blue_cube": [
+     0.6348972599955908,
+     -0.01101570346886499,
+     -1.5009574828769663
+    ],
+    "red_cube": [
+     0.47101093128118904,
+     -0.29146772169680174,
+     1.7086362705367906
+    ],
+    "green_cube": [
+     0.6177987114352863,
+     0.14201080681317213,
+     2.2156320871734048
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "green_cube": {
+     "estimate": [
+      0.6172241568565369,
+      0.14116472005844116,
+      0.025589249863602337
+     ],
+     "ground_truth": [
+      0.6177987114352862,
+      0.1420108068131721,
+      0.024999597623173497
+     ],
+     "error_m": 0.0011805361176752305,
+     "error_xy_m": 0.001022729563713182
+    },
+    "red_cube": {
+     "estimate": [
+      0.47033971548080444,
+      -0.2923990488052368,
+      0.025650256027560207
+     ],
+     "ground_truth": [
+      0.4710109312811891,
+      -0.29146772169680174,
+      0.024999597623173497
+     ],
+     "error_m": 0.0013195670474784925,
+     "error_xy_m": 0.001147998620901631
+    },
+    "blue_cube": {
+     "estimate": [
+      0.6343319416046143,
+      -0.011894850060343742,
+      0.025582785238899876
+     ],
+     "ground_truth": [
+      0.6348972599955907,
+      -0.011015703468864999,
+      0.024999597623173497
+     ],
+     "error_m": 0.0011969091058311218,
+     "error_xy_m": 0.0010452194087773332
+    }
+   },
+   "target_published": true,
+   "rejected_objects": {},
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.4710109312811891,
+     -0.29146772169680174,
+     0.024999597623173497
+    ],
+    "green_cube": [
+     0.6177987114352862,
+     0.1420108068131721,
+     0.024999597623173497
+    ],
+    "blue_cube": [
+     0.6348972599955907,
+     -0.011015703468864999,
+     0.024999597623173497
+    ]
+   },
+   "wall_time_s": 19.48996945199906,
+   "report": {
+    "target_class": "blue_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       1.5513774471080839e-15,
+       -1.5513272704148403e-15
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.013742052000000001,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010249619001115207,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "close_gripper",
+      "type": "gripper",
+      "command": 0.045,
+      "finger_positions": [
+       0.024977494492013686,
+       0.025023346880891483
+      ]
+     },
+     {
+      "stage": "retreat_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010221877000731183,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "move_pre_place",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.0067050370000000005,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.011860737999086268,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "open_gripper_release",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       3.868476755018457e-12,
+       3.897340552056052e-12
+      ]
+     },
+     {
+      "stage": "retreat_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.01235473500128137,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "return_home",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.013972551,
+      "error_code": 1,
+      "execution_success": true
+     }
+    ],
+    "success": true,
+    "grasp_assist": true,
+    "start_time": 421.45000000000005,
+    "target": {
+     "position": [
+      0.6343319416046143,
+      -0.011894850060343742,
+      0.025582785238899876
+     ],
+     "yaw": 0.06980318322568535,
+     "confidence": 0.957900881767273,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "grasp_detected": true,
+    "motion_success": true,
+    "verification": {
+     "target_class": "blue_cube",
+     "expected_position": [
+      0.45,
+      0.3,
+      0.025
+     ],
+     "tolerance_xy_m": 0.04,
+     "tolerance_z_m": 0.03,
+     "checks": {
+      "gripper_open": true,
+      "target_observed": true,
+      "within_tolerance": true
+     },
+     "finger_positions": [
+      -2.480315721061124e-15,
+      2.4766043765307353e-15
+     ],
+     "observed_position": [
+      0.44993311166763306,
+      0.2987741529941559,
+      0.025657597434781486
+     ],
+     "placement_error_xy_m": 0.001227670530209058,
+     "placement_error_z_m": 0.0006575974347814845,
+     "ground_truth": {
+      "position": [
+       0.4505682421932458,
+       0.2997796906701135,
+       0.024999220104160558
+      ],
+      "placement_error_xy_m": 0.0006094549950733302,
+      "placement_error_z_m": 7.798958394436561e-07,
+      "within_tolerance": true,
+      "localization_error_m": 0.0013593960099290193
+     },
+     "success": true
+    },
+    "end_time": 440.75300000000004
+   },
+   "final_ground_truth": [
+    0.4505682421932458,
+    0.2997796906701135,
+    0.024999220104160558
+   ],
+   "gt_placement_error_xy_m": 0.0006094549950733302,
+   "gt_success": true,
+   "category": "success",
+   "video": "data/runs/closed_loop/baseline_v1/trial14_nominal_blue_cube.mp4"
+  },
+  {
+   "trial": 15,
+   "scenario": "nominal",
+   "target_class": "red_cube",
+   "method": "baseline",
+   "scenario_detail": {},
+   "layout_world": {
+    "red_cube": [
+     0.6160059329792703,
+     0.05371645996244784,
+     1.5071666372134764
+    ],
+    "green_cube": [
+     0.424824031710423,
+     -0.10565147615094206,
+     -0.9075273053985153
+    ],
+    "blue_cube": [
+     0.35956344974465054,
+     -0.3651933500263058,
+     -1.3859541944833436
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "green_cube": {
+     "estimate": [
+      0.4242916405200958,
+      -0.10651741176843643,
+      0.02567152465868585
+     ],
+     "ground_truth": [
+      0.42482403171042293,
+      -0.10565147615094209,
+      0.024999597623173497
+     ],
+     "error_m": 0.001218511721008726,
+     "error_xy_m": 0.0010165062091218276
+    },
+    "blue_cube": {
+     "estimate": [
+      0.3588661551475525,
+      -0.36619335412979126,
+      0.025697128485932662
+     ],
+     "ground_truth": [
+      0.3595634497446506,
+      -0.3651933500263058,
+      0.024999597623173497
+     ],
+     "error_m": 0.0014045558965849235,
+     "error_xy_m": 0.0012191094955457996
+    },
+    "red_cube": {
+     "estimate": [
+      0.6153822541236877,
+      0.052843160927295685,
+      0.02558954598633891
+     ],
+     "ground_truth": [
+      0.6160059329792703,
+      0.05371645996244783,
+      0.024999597623173497
+     ],
+     "error_m": 0.0012246083418383199,
+     "error_xy_m": 0.0010731386302330413
+    }
+   },
+   "target_published": true,
+   "rejected_objects": {},
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.6160059329792703,
+     0.05371645996244783,
+     0.024999597623173497
+    ],
+    "green_cube": [
+     0.42482403171042293,
+     -0.10565147615094209,
+     0.024999597623173497
+    ],
+    "blue_cube": [
+     0.3595634497446506,
+     -0.3651933500263058,
+     0.024999597623173497
+    ]
+   },
+   "wall_time_s": 19.064261976000125,
+   "report": {
+    "target_class": "red_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       2.3815614311298956e-16,
+       -2.380640386596141e-16
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.015154215,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010191892000875669,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "close_gripper",
+      "type": "gripper",
+      "command": 0.045,
+      "finger_positions": [
+       0.024992345107592902,
+       0.02500849583690991
+      ]
+     },
+     {
+      "stage": "retreat_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010542470001382753,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "move_pre_place",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.014340117999999999,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.01227841799845919,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "open_gripper_release",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       1.5318252235305126e-11,
+       1.5436918024382275e-11
+      ]
+     },
+     {
+      "stage": "retreat_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.011763332000555238,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "return_home",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.015785352,
+      "error_code": 1,
+      "execution_success": true
+     }
+    ],
+    "success": true,
+    "grasp_assist": true,
+    "start_time": 448.261,
+    "target": {
+     "position": [
+      0.6153822541236877,
+      0.052843160927295685,
+      0.02558954598633891
+     ],
+     "yaw": -0.06368510325344623,
+     "confidence": 0.955387532711029,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "grasp_detected": true,
+    "motion_success": true,
+    "verification": {
+     "target_class": "red_cube",
+     "expected_position": [
+      0.45,
+      0.3,
+      0.025
+     ],
+     "tolerance_xy_m": 0.04,
+     "tolerance_z_m": 0.03,
+     "checks": {
+      "gripper_open": true,
+      "target_observed": true,
+      "within_tolerance": true
+     },
+     "finger_positions": [
+      3.60160074053022e-16,
+      -3.614508500725853e-16
+     ],
+     "observed_position": [
+      0.44995054602622986,
+      0.2987770736217499,
+      0.02565768077999577
+     ],
+     "placement_error_xy_m": 0.0012239259054949332,
+     "placement_error_z_m": 0.0006576807799957701,
+     "ground_truth": {
+      "position": [
+       0.45062250435859724,
+       0.29978213608703413,
+       0.024999114716000692
+      ],
+      "placement_error_xy_m": 0.0006595273770248992,
+      "placement_error_z_m": 8.852839993092609e-07,
+      "within_tolerance": true,
+      "localization_error_m": 0.0013767308452298124
+     },
+     "success": true
+    },
+    "end_time": 467.13700000000006
+   },
+   "final_ground_truth": [
+    0.45062250435859724,
+    0.29978213608703413,
+    0.024999114716000692
+   ],
+   "gt_placement_error_xy_m": 0.0006595273770248992,
+   "gt_success": true,
+   "category": "success",
+   "video": "data/runs/closed_loop/baseline_v1/trial15_nominal_red_cube.mp4"
+  },
+  {
+   "trial": 16,
+   "scenario": "nominal",
+   "target_class": "green_cube",
+   "method": "baseline",
+   "scenario_detail": {},
+   "layout_world": {
+    "green_cube": [
+     0.4355275398783597,
+     -0.012963370898934623,
+     2.8683688201738606
+    ],
+    "red_cube": [
+     0.4975851336630187,
+     0.11662123667640845,
+     3.0664335566446663
+    ],
+    "blue_cube": [
+     0.66515020833604,
+     -0.18674298075821097,
+     -1.7563870249531537
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "blue_cube": {
+     "estimate": [
+      0.6646178960800171,
+      -0.18758045136928558,
+      0.02556937525288367
+     ],
+     "ground_truth": [
+      0.6651502083360401,
+      -0.18674298075821097,
+      0.024999597623173497
+     ],
+     "error_m": 0.0011442726552898762,
+     "error_xy_m": 0.000992327245582827
+    },
+    "green_cube": {
+     "estimate": [
+      0.43486595153808594,
+      -0.013904877007007599,
+      0.025665552772016105
+     ],
+     "ground_truth": [
+      0.4355275398783596,
+      -0.012963370898934626,
+      0.024999597623173497
+     ],
+     "error_m": 0.001329522148666501,
+     "error_xy_m": 0.0011507097303511472
+    },
+    "red_cube": {
+     "estimate": [
+      0.49697229266166687,
+      0.11567062139511108,
+      0.025639828295778377
+     ],
+     "ground_truth": [
+      0.49758513366301865,
+      0.11662123667640846,
+      0.024999597623173497
+     ],
+     "error_m": 0.001299668734762071,
+     "error_xy_m": 0.001131036474201405
+    }
+   },
+   "target_published": true,
+   "rejected_objects": {},
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.49758513366301865,
+     0.11662123667640846,
+     0.024999597623173497
+    ],
+    "green_cube": [
+     0.4355275398783596,
+     -0.012963370898934626,
+     0.024999597623173497
+    ],
+    "blue_cube": [
+     0.6651502083360401,
+     -0.18674298075821097,
+     0.024999597623173497
+    ]
+   },
+   "wall_time_s": 19.9509826709982,
+   "report": {
+    "target_class": "green_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       1.6927492644150402e-15,
+       -1.6927427925352239e-15
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.015561761,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010426479999296134,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "close_gripper",
+      "type": "gripper",
+      "command": 0.045,
+      "finger_positions": [
+       0.02497717730214217,
+       0.025023663149114635
+      ]
+     },
+     {
+      "stage": "retreat_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010619119999319082,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "move_pre_place",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.015178853999999999,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010393749998911517,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "open_gripper_release",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       6.847193653142584e-12,
+       6.9013950990735376e-12
+      ]
+     },
+     {
+      "stage": "retreat_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.011554387001524447,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "return_home",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.014220445,
+      "error_code": 1,
+      "execution_success": true
+     }
+    ],
+    "success": true,
+    "grasp_assist": true,
+    "start_time": 474.75500000000005,
+    "target": {
+     "position": [
+      0.43486595153808594,
+      -0.013904877007007599,
+      0.025665552772016105
+     ],
+     "yaw": -0.2732953221186403,
+     "confidence": 0.9644714593887329,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "grasp_detected": true,
+    "motion_success": true,
+    "verification": {
+     "target_class": "green_cube",
+     "expected_position": [
+      0.45,
+      0.3,
+      0.025
+     ],
+     "tolerance_xy_m": 0.04,
+     "tolerance_z_m": 0.03,
+     "checks": {
+      "gripper_open": true,
+      "target_observed": true,
+      "within_tolerance": true
+     },
+     "finger_positions": [
+      -2.315380038240851e-15,
+      2.311837752983962e-15
+     ],
+     "observed_position": [
+      0.450004905462265,
+      0.29876869916915894,
+      0.025658847612995105
+     ],
+     "placement_error_xy_m": 0.0012313106024029444,
+     "placement_error_z_m": 0.0006588476129951032,
+     "ground_truth": {
+      "position": [
+       0.4506795345156173,
+       0.29976544759569845,
+       0.024999114600756323
+      ],
+      "placement_error_xy_m": 0.0007188755026281538,
+      "placement_error_z_m": 8.853992436788638e-07,
+      "within_tolerance": true,
+      "localization_error_m": 0.0013725448746302205
+     },
+     "success": true
+    },
+    "end_time": 494.511
+   },
+   "final_ground_truth": [
+    0.4506795345156173,
+    0.29976544759569845,
+    0.024999114600756323
+   ],
+   "gt_placement_error_xy_m": 0.0007188755026281538,
+   "gt_success": true,
+   "category": "success",
+   "video": "data/runs/closed_loop/baseline_v1/trial16_nominal_green_cube.mp4"
+  },
+  {
+   "trial": 17,
+   "scenario": "nominal",
+   "target_class": "blue_cube",
+   "method": "baseline",
+   "scenario_detail": {},
+   "layout_world": {
+    "blue_cube": [
+     0.42485912282114024,
+     -0.27574573338776187,
+     -1.8574769402737525
+    ],
+    "red_cube": [
+     0.55594191115448,
+     0.09716341907858056,
+     2.139019503043169
+    ],
+    "green_cube": [
+     0.5082262306663077,
+     -0.03392163729426523,
+     1.8827171750276532
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "red_cube": {
+     "estimate": [
+      0.5553928017616272,
+      0.09618376195430756,
+      0.025616264556418217
+     ],
+     "ground_truth": [
+      0.5559419111544799,
+      0.09716341907858057,
+      0.024999597623173497
+     ],
+     "error_m": 0.0012812210242637183,
+     "error_xy_m": 0.001123053518964223
+    },
+    "green_cube": {
+     "estimate": [
+      0.5076302886009216,
+      -0.03484871983528137,
+      0.025634559312383183
+     ],
+     "ground_truth": [
+      0.5082262306663077,
+      -0.03392163729426523,
+      0.024999597623173497
+     ],
+     "error_m": 0.0012719297661103598,
+     "error_xy_m": 0.001102102074743323
+    },
+    "blue_cube": {
+     "estimate": [
+      0.42416641116142273,
+      -0.2767033576965332,
+      0.0256702942847681
+     ],
+     "ground_truth": [
+      0.42485912282114024,
+      -0.27574573338776187,
+      0.024999597623173497
+     ],
+     "error_m": 0.0013589436236034638,
+     "error_xy_m": 0.0011819026018493938
+    }
+   },
+   "target_published": true,
+   "rejected_objects": {},
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.5559419111544799,
+     0.09716341907858057,
+     0.024999597623173497
+    ],
+    "green_cube": [
+     0.5082262306663077,
+     -0.03392163729426523,
+     0.024999597623173497
+    ],
+    "blue_cube": [
+     0.42485912282114024,
+     -0.27574573338776187,
+     0.024999597623173497
+    ]
+   },
+   "wall_time_s": 20.813996402997873,
+   "report": {
+    "target_class": "blue_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       3.6175991137135116e-16,
+       -3.617409313048037e-16
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.018071305,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.0102454170009878,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "close_gripper",
+      "type": "gripper",
+      "command": 0.045,
+      "finger_positions": [
+       0.024975593805851938,
+       0.025025246311337877
+      ]
+     },
+     {
+      "stage": "retreat_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.0109283330020844,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "move_pre_place",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.028180795,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.013695486999495188,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "open_gripper_release",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       8.972276160541877e-12,
+       9.042015159876122e-12
+      ]
+     },
+     {
+      "stage": "retreat_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.013255158999527339,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "return_home",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.023743335,
+      "error_code": 1,
+      "execution_success": true
+     }
+    ],
+    "success": true,
+    "grasp_assist": true,
+    "start_time": 502.293,
+    "target": {
+     "position": [
+      0.42416641116142273,
+      -0.2767033576965332,
+      0.0256702942847681
+     ],
+     "yaw": -0.2867336329791801,
+     "confidence": 0.9800117015838623,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "grasp_detected": true,
+    "motion_success": true,
+    "verification": {
+     "target_class": "blue_cube",
+     "expected_position": [
+      0.45,
+      0.3,
+      0.025
+     ],
+     "tolerance_xy_m": 0.04,
+     "tolerance_z_m": 0.03,
+     "checks": {
+      "gripper_open": true,
+      "target_observed": true,
+      "within_tolerance": true
+     },
+     "finger_positions": [
+      6.756121472696492e-16,
+      -6.765028595047816e-16
+     ],
+     "observed_position": [
+      0.4500260353088379,
+      0.298766553401947,
+      0.02566034782685158
+     ],
+     "placement_error_xy_m": 0.001233721341128021,
+     "placement_error_z_m": 0.0006603478268515789,
+     "ground_truth": {
+      "position": [
+       0.4507144124793513,
+       0.29976612306607375,
+       0.02499987892966904
+      ],
+      "placement_error_xy_m": 0.0007517204339883132,
+      "placement_error_z_m": 1.2107033096203645e-07,
+      "within_tolerance": true,
+      "localization_error_m": 0.001381745926888146
+     },
+     "success": true
+    },
+    "end_time": 522.895
+   },
+   "final_ground_truth": [
+    0.4507144124793513,
+    0.29976612306607375,
+    0.02499987892966904
+   ],
+   "gt_placement_error_xy_m": 0.0007517204339883132,
+   "gt_success": true,
+   "category": "success",
+   "video": "data/runs/closed_loop/baseline_v1/trial17_nominal_blue_cube.mp4"
+  },
+  {
+   "trial": 18,
+   "scenario": "touching",
+   "target_class": "red_cube",
+   "method": "baseline",
+   "scenario_detail": {
+    "neighbour": "green_cube",
+    "gap_m": 0.0009560654891880005,
+    "side": 1
+   },
+   "layout_world": {
+    "red_cube": [
+     0.4186512670190836,
+     -0.03576573991804233,
+     0.6436764224707734
+    ],
+    "green_cube": [
+     0.38807048155926105,
+     0.004993751869745239,
+     0.6436764224707734
+    ],
+    "blue_cube": [
+     0.6706469053641123,
+     -0.17020559761319248,
+     -0.6196048970678825
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "blue_cube": {
+     "estimate": [
+      0.6700737476348877,
+      -0.1710202693939209,
+      0.025568418900046616
+     ],
+     "ground_truth": [
+      0.6706469053641124,
+      -0.17020559761319248,
+      0.024999597623173497
+     ],
+     "error_m": 0.0011470647487865791,
+     "error_xy_m": 0.000996092311427637
+    },
+    "red_cube": {
+     "estimate": [
+      0.40281692147254944,
+      -0.016257695853710175,
+      0.025679194184373498
+     ],
+     "ground_truth": [
+      0.41865126701908356,
+      -0.035765739918042404,
+      0.024999597623173497
+     ],
+     "error_m": 0.025134679898279347,
+     "error_xy_m": 0.02512549068382492
+    }
+   },
+   "target_published": true,
+   "rejected_objects": {},
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.41865126701908356,
+     -0.035765739918042404,
+     0.024999597623173497
+    ],
+    "green_cube": [
+     0.38807048155926105,
+     0.0049937518697452015,
+     0.024999597623173497
+    ],
+    "blue_cube": [
+     0.6706469053641124,
+     -0.17020559761319248,
+     0.024999597623173497
+    ]
+   },
+   "wall_time_s": 49.4971477830004,
+   "report": {
+    "target_class": "red_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       1.6856153990930247e-15,
+       -1.6856315260932153e-15
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.014799249,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010278898000251502,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": false
+     }
+    ],
+    "success": false,
+    "grasp_assist": true,
+    "start_time": 530.438,
+    "target": {
+     "position": [
+      0.40281692147254944,
+      -0.016257695853710175,
+      0.025679194184373498
+     ],
+     "yaw": 0.6438581422575984,
+     "confidence": 0.9281209707260132,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "motion_success": false,
+    "failure": "approach_grasp: execution failed",
+    "recovered_home": false,
+    "end_time": 579.363
+   },
+   "final_ground_truth": [
+    0.42805364564257775,
+    -0.03607880762042648,
+    0.02499999020747412
+   ],
+   "gt_placement_error_xy_m": 0.3367946071438038,
+   "gt_success": false,
+   "category": "execution_failed",
+   "video": "data/runs/closed_loop/baseline_v1/trial18_touching_red_cube.mp4"
+  },
+  {
+   "trial": 19,
+   "scenario": "touching",
+   "target_class": "green_cube",
+   "method": "baseline",
+   "scenario_detail": {
+    "neighbour": "red_cube",
+    "gap_m": 5.5097701417665016e-05,
+    "side": 1
+   },
+   "layout_world": {
+    "green_cube": [
+     0.6082953414222765,
+     -0.010080533746313902,
+     -0.5183570387719063
+    ],
+    "red_cube": [
+     0.6330953235109301,
+     0.03339904415298187,
+     -0.5183570387719063
+    ],
+    "blue_cube": [
+     0.6593642785074896,
+     -0.29736641436226796,
+     0.30338711985713607
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "blue_cube": {
+     "estimate": [
+      0.6587987542152405,
+      -0.2981627583503723,
+      0.025571557284110466
+     ],
+     "ground_truth": [
+      0.6593642785074895,
+      -0.29736641436226796,
+      0.024999597623173497
+     ],
+     "error_m": 0.0011318654187900592,
+     "error_xy_m": 0.00097671975126628
+    },
+    "red_cube": {
+     "estimate": [
+      0.6279764771461487,
+      0.024594184011220932,
+      0.025585474510572713
+     ],
+     "ground_truth": [
+      0.6330953620979392,
+      0.033398918497408246,
+      0.024999597623173497
+     ],
+     "error_m": 0.010201450105211106,
+     "error_xy_m": 0.010184612536661525
+    },
+    "green_cube": {
+     "estimate": [
+      0.6135432720184326,
+      -0.0008086562156677246,
+      0.025593170487740034
+     ],
+     "ground_truth": [
+      0.6082952733558605,
+      -0.010080666186872124,
+      0.024999597622722303
+     ],
+     "error_m": 0.01067070698756917,
+     "error_xy_m": 0.010654185040089748
+    }
+   },
+   "target_published": true,
+   "rejected_objects": null,
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.6330953620979392,
+     0.033398918497408246,
+     0.024999597623173497
+    ],
+    "green_cube": [
+     0.6082952733558605,
+     -0.010080666186872124,
+     0.024999597622722303
+    ],
+    "blue_cube": [
+     0.6593642785074895,
+     -0.29736641436226796,
+     0.024999597623173497
+    ]
+   },
+   "wall_time_s": 11.601622845999373,
+   "report": {
+    "target_class": "green_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       2.323197359116345e-15,
+       -2.3231820677977288e-15
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.014954324,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010529268001846503,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "close_gripper",
+      "type": "gripper",
+      "command": 0.045,
+      "finger_positions": [
+       0.012620906671408891,
+       0.0013106591356780572
+      ]
+     }
+    ],
+    "success": false,
+    "grasp_assist": true,
+    "start_time": 586.576,
+    "target": {
+     "position": [
+      0.6135432720184326,
+      -0.0008086562156677246,
+      0.025593170487740034
+     ],
+     "yaw": -0.5183977551474286,
+     "confidence": 0.9300149083137512,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "grasp_detected": false,
+    "motion_success": false,
+    "failure": "no object between the fingers (finger positions [0.012620906671408891, 0.0013106591356780572])",
+    "recovered_home": true,
+    "end_time": 598.0590000000001
+   },
+   "final_ground_truth": [
+    0.6085276615833899,
+    -0.009291626807675353,
+    0.024999862851545762
+   ],
+   "gt_placement_error_xy_m": 0.34755190964866833,
+   "gt_success": false,
+   "category": "grasp_failed",
+   "video": "data/runs/closed_loop/baseline_v1/trial19_touching_green_cube.mp4"
+  },
+  {
+   "trial": 20,
+   "scenario": "touching",
+   "target_class": "blue_cube",
+   "method": "baseline",
+   "scenario_detail": {
+    "neighbour": "red_cube",
+    "gap_m": 0.001053162094198111,
+    "side": 0
+   },
+   "layout_world": {
+    "blue_cube": [
+     0.4047072683508206,
+     0.019742804678947234,
+     0.35558125300093546
+    ],
+    "red_cube": [
+     0.4525667637697741,
+     0.037516213413898214,
+     0.35558125300093546
+    ],
+    "green_cube": [
+     0.6580961856689509,
+     -0.15008099851853263,
+     2.3357297031909425
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "green_cube": {
+     "estimate": [
+      0.6575204133987427,
+      -0.15088656544685364,
+      0.025573270193032814
+     ],
+     "ground_truth": [
+      0.6580961856689509,
+      -0.15008099851853254,
+      0.024999597623173497
+     ],
+     "error_m": 0.001144356588024206,
+     "error_xy_m": 0.000990177652315689
+    },
+    "red_cube": {
+     "estimate": [
+      0.4350971579551697,
+      0.03025798872113228,
+      0.02566050403429778
+     ],
+     "ground_truth": [
+      0.4525667637697741,
+      0.037516213413898235,
+      0.024999597623173497
+     ],
+     "error_m": 0.01892896590658359,
+     "error_xy_m": 0.018917424587092682
+    },
+    "blue_cube": {
+     "estimate": [
+      0.4180825650691986,
+      0.02391905151307583,
+      0.025677542983190048
+     ],
+     "ground_truth": [
+      0.4047072683508206,
+      0.019742804678947224,
+      0.024999597623173497
+     ],
+     "error_m": 0.014028514170623722,
+     "error_xy_m": 0.01401212331961943
+    }
+   },
+   "target_published": true,
+   "rejected_objects": {},
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.4525667637697741,
+     0.037516213413898235,
+     0.024999597623173497
+    ],
+    "green_cube": [
+     0.6580961856689509,
+     -0.15008099851853254,
+     0.024999597623173497
+    ],
+    "blue_cube": [
+     0.4047072683508206,
+     0.019742804678947224,
+     0.024999597623173497
+    ]
+   },
+   "wall_time_s": 20.62348117700094,
+   "report": {
+    "target_class": "blue_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       6.976544405387693e-16,
+       -6.976463991427482e-16
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.01700971,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010322899997845525,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "close_gripper",
+      "type": "gripper",
+      "command": 0.045,
+      "finger_positions": [
+       0.024969078714225556,
+       0.025021331049823143
+      ]
+     },
+     {
+      "stage": "retreat_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.012033546998281963,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "move_pre_place",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.014574517,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.026309387998480815,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "open_gripper_release",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       1.381014488289239e-11,
+       1.3912945234891217e-11
+      ]
+     },
+     {
+      "stage": "retreat_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.01381434599898057,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "return_home",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.014681089,
+      "error_code": 1,
+      "execution_success": true
+     }
+    ],
+    "success": true,
+    "grasp_assist": true,
+    "start_time": 605.7560000000001,
+    "target": {
+     "position": [
+      0.4180825650691986,
+      0.02391905151307583,
+      0.025677542983190048
+     ],
+     "yaw": 0.35597695316470324,
+     "confidence": 0.5332246422767639,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "grasp_detected": true,
+    "motion_success": true,
+    "verification": {
+     "target_class": "blue_cube",
+     "expected_position": [
+      0.45,
+      0.3,
+      0.025
+     ],
+     "tolerance_xy_m": 0.04,
+     "tolerance_z_m": 0.03,
+     "checks": {
+      "gripper_open": true,
+      "target_observed": true,
+      "within_tolerance": true
+     },
+     "finger_positions": [
+      -5.2926497677927725e-15,
+      5.272184464872999e-15
+     ],
+     "observed_position": [
+      0.43519264459609985,
+      0.2987705171108246,
+      0.025665849574212633
+     ],
+     "placement_error_xy_m": 0.014858310880856757,
+     "placement_error_z_m": 0.0006658495742126319,
+     "ground_truth": {
+      "position": [
+       0.43573625810297106,
+       0.29977932268936086,
+       0.024999114650347987
+      ],
+      "placement_error_xy_m": 0.014265448867122615,
+      "placement_error_z_m": 8.853496520147552e-07,
+      "within_tolerance": true,
+      "localization_error_m": 0.0013257977971167102
+     },
+     "success": true
+    },
+    "end_time": 626.181
+   },
+   "final_ground_truth": [
+    0.43573625810297106,
+    0.29977932268936086,
+    0.024999114650347987
+   ],
+   "gt_placement_error_xy_m": 0.014265448867122615,
+   "gt_success": true,
+   "category": "success",
+   "video": "data/runs/closed_loop/baseline_v1/trial20_touching_blue_cube.mp4"
+  },
+  {
+   "trial": 21,
+   "scenario": "touching",
+   "target_class": "red_cube",
+   "method": "baseline",
+   "scenario_detail": {
+    "neighbour": "green_cube",
+    "gap_m": 0.0010023238396724967,
+    "side": 2
+   },
+   "layout_world": {
+    "red_cube": [
+     0.5817541553993486,
+     -0.21558306506874048,
+     -0.38981696674550775
+    ],
+    "green_cube": [
+     0.5345780956914666,
+     -0.1962012068635739,
+     -0.38981696674550775
+    ],
+    "blue_cube": [
+     0.529636412622587,
+     0.06212334811291881,
+     -2.7589182397966705
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "blue_cube": {
+     "estimate": [
+      0.5290623307228088,
+      0.061216551810503006,
+      0.025627009758247075
+     ],
+     "ground_truth": [
+      0.5296364126225869,
+      0.062123348112918766,
+      0.024999597623173497
+     ],
+     "error_m": 0.0012431796125119,
+     "error_xy_m": 0.0010732425456194195
+    },
+    "red_cube": {
+     "estimate": [
+      0.5739001631736755,
+      -0.2134823501110077,
+      0.025605561189636812
+     ],
+     "ground_truth": [
+      0.5817541553993486,
+      -0.21558306506874045,
+      0.024999597623173497
+     ],
+     "error_m": 0.008152630805970309,
+     "error_xy_m": 0.008130079779102732
+    }
+   },
+   "target_published": true,
+   "rejected_objects": {},
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.5817541553993486,
+     -0.21558306506874045,
+     0.024999597623173497
+    ],
+    "green_cube": [
+     0.5345780956914666,
+     -0.19620120686357392,
+     0.024999597623173497
+    ],
+    "blue_cube": [
+     0.5296364126225869,
+     0.062123348112918766,
+     0.024999597623173497
+    ]
+   },
+   "wall_time_s": 19.73184668000249,
+   "report": {
+    "target_class": "red_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       -4.088993270634536e-16,
+       4.08901077759874e-16
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.014325791000000001,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010566594999545487,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "close_gripper",
+      "type": "gripper",
+      "command": 0.045,
+      "finger_positions": [
+       0.024998808575413024,
+       0.02500186076248875
+      ]
+     },
+     {
+      "stage": "retreat_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010404291999293491,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "move_pre_place",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.015333908,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010329415999876801,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "open_gripper_release",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       3.5337976157811636e-11,
+       3.560971426487359e-11
+      ]
+     },
+     {
+      "stage": "retreat_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.01188624099813751,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "return_home",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.014628419,
+      "error_code": 1,
+      "execution_success": true
+     }
+    ],
+    "success": true,
+    "grasp_assist": true,
+    "start_time": 633.759,
+    "target": {
+     "position": [
+      0.5739001631736755,
+      -0.2134823501110077,
+      0.025605561189636812
+     ],
+     "yaw": -0.3898790604204392,
+     "confidence": 0.9275488257408142,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "grasp_detected": true,
+    "motion_success": true,
+    "verification": {
+     "target_class": "red_cube",
+     "expected_position": [
+      0.45,
+      0.3,
+      0.025
+     ],
+     "tolerance_xy_m": 0.04,
+     "tolerance_z_m": 0.03,
+     "checks": {
+      "gripper_open": true,
+      "target_observed": true,
+      "within_tolerance": true
+     },
+     "finger_positions": [
+      -1.6955924060530267e-15,
+      1.6937859840779338e-15
+     ],
+     "observed_position": [
+      0.45782724022865295,
+      0.29878053069114685,
+      0.025655133701857062
+     ],
+     "placement_error_xy_m": 0.00792166617526122,
+     "placement_error_z_m": 0.0006551337018570608,
+     "ground_truth": {
+      "position": [
+       0.4584716831861785,
+       0.29978927276017825,
+       0.024999114565406266
+      ],
+      "placement_error_xy_m": 0.008474303627825822,
+      "placement_error_z_m": 8.854345937350794e-07,
+      "within_tolerance": true,
+      "localization_error_m": 0.0013650012434894125
+     },
+     "success": true
+    },
+    "end_time": 653.268
+   },
+   "final_ground_truth": [
+    0.4584716831861785,
+    0.29978927276017825,
+    0.024999114565406266
+   ],
+   "gt_placement_error_xy_m": 0.008474303627825822,
+   "gt_success": true,
+   "category": "success",
+   "video": "data/runs/closed_loop/baseline_v1/trial21_touching_red_cube.mp4"
+  },
+  {
+   "trial": 22,
+   "scenario": "touching",
+   "target_class": "green_cube",
+   "method": "baseline",
+   "scenario_detail": {
+    "neighbour": "red_cube",
+    "gap_m": 0.0016542793649095458,
+    "side": 3
+   },
+   "layout_world": {
+    "green_cube": [
+     0.5627828508454001,
+     0.05908160048175154,
+     0.25521486667045257
+    ],
+    "red_cube": [
+     0.5758231452356182,
+     0.009100451045943564,
+     0.25521486667045257
+    ],
+    "blue_cube": [
+     0.6397956975217474,
+     -0.31069547271827436,
+     -2.1875765148936233
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "blue_cube": {
+     "estimate": [
+      0.6392286419868469,
+      -0.31155556440353394,
+      0.02558066899463498
+     ],
+     "ground_truth": [
+      0.6397956975217474,
+      -0.31069547271827436,
+      0.024999597623173497
+     ],
+     "error_m": 0.00118277370001451,
+     "error_xy_m": 0.0010301988578492439
+    },
+    "red_cube": {
+     "estimate": [
+      0.5741006135940552,
+      0.012452982366085052,
+      0.025608225143731865
+     ],
+     "ground_truth": [
+      0.5758231452356182,
+      0.009100451045943567,
+      0.024999597623173497
+     ],
+     "error_m": 0.003817984935472683,
+     "error_xy_m": 0.0037691619106527277
+    },
+    "green_cube": {
+     "estimate": [
+      0.5639527440071106,
+      0.05195435509085655,
+      0.025614041060228597
+     ],
+     "ground_truth": [
+      0.5627828508454,
+      0.05908160048175152,
+      0.024999597623173497
+     ],
+     "error_m": 0.00724871144474594,
+     "error_xy_m": 0.0072226225757581084
+    }
+   },
+   "target_published": true,
+   "rejected_objects": null,
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.5758231452356182,
+     0.009100451045943567,
+     0.024999597623173497
+    ],
+    "green_cube": [
+     0.5627828508454,
+     0.05908160048175152,
+     0.024999597623173497
+    ],
+    "blue_cube": [
+     0.6397956975217474,
+     -0.31069547271827436,
+     0.024999597623173497
+    ]
+   },
+   "wall_time_s": 13.223379901999579,
+   "report": {
+    "target_class": "green_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       -8.594100246205955e-18,
+       8.534693889220867e-18
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.014443524,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010781684999528807,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "close_gripper",
+      "type": "gripper",
+      "command": 0.045,
+      "finger_positions": [
+       0.004892304088405926,
+       0.014107240702403786
+      ]
+     }
+    ],
+    "success": false,
+    "grasp_assist": true,
+    "start_time": 660.561,
+    "target": {
+     "position": [
+      0.5639527440071106,
+      0.05195435509085655,
+      0.025614041060228597
+     ],
+     "yaw": 0.25537762423885724,
+     "confidence": 0.9206114411354065,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "grasp_detected": false,
+    "motion_success": false,
+    "failure": "no object between the fingers (finger positions [0.004892304088405926, 0.014107240702403786])",
+    "recovered_home": true,
+    "end_time": 673.6700000000001
+   },
+   "final_ground_truth": [
+    0.5627650940549493,
+    0.05547729280488874,
+    0.024999944095642213
+   ],
+   "gt_placement_error_xy_m": 0.26927183434449226,
+   "gt_success": false,
+   "category": "grasp_failed",
+   "video": "data/runs/closed_loop/baseline_v1/trial22_touching_green_cube.mp4"
+  },
+  {
+   "trial": 23,
+   "scenario": "touching",
+   "target_class": "blue_cube",
+   "method": "baseline",
+   "scenario_detail": {
+    "neighbour": "red_cube",
+    "gap_m": 0.001552077931153334,
+    "side": 0
+   },
+   "layout_world": {
+    "blue_cube": [
+     0.5123203426906099,
+     0.049122239470854145,
+     0.434334855898727
+    ],
+    "red_cube": [
+     0.5590858174193414,
+     0.07081572034451943,
+     0.434334855898727
+    ],
+    "green_cube": [
+     0.39943482001777303,
+     -0.30497374533898197,
+     0.7483351561046168
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "green_cube": {
+     "estimate": [
+      0.3987475037574768,
+      -0.30594632029533386,
+      0.02567997701939588
+     ],
+     "ground_truth": [
+      0.3994348201866025,
+      -0.30497374539677247,
+      0.024999597621007785
+     ],
+     "error_m": 0.0013715764407457288,
+     "error_xy_m": 0.00119092644905459
+    },
+    "red_cube": {
+     "estimate": [
+      0.5508819222450256,
+      0.0663929134607315,
+      0.025616212142617355
+     ],
+     "ground_truth": [
+      0.5590825461406232,
+      0.0708283015086113,
+      0.024999602411020505
+     ],
+     "error_m": 0.00934361316479987,
+     "error_xy_m": 0.009323245111672306
+    },
+    "blue_cube": {
+     "estimate": [
+      0.5308754444122314,
+      0.05707818269729614,
+      0.025633384178814576
+     ],
+     "ground_truth": [
+      0.5123119862763589,
+      0.04911973680390813,
+      0.02499981592265721
+     ],
+     "error_m": 0.02020743050799602,
+     "error_xy_m": 0.02019749585964255
+    }
+   },
+   "target_published": true,
+   "rejected_objects": {},
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.5590825461406232,
+     0.0708283015086113,
+     0.024999602411020505
+    ],
+    "green_cube": [
+     0.3994348201866025,
+     -0.30497374539677247,
+     0.024999597621007785
+    ],
+    "blue_cube": [
+     0.5123119862763589,
+     0.04911973680390813,
+     0.02499981592265721
+    ]
+   },
+   "wall_time_s": 20.40138503900016,
+   "report": {
+    "target_class": "blue_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       1.393412433113492e-15,
+       -1.3933701361326835e-15
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.028146502,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.011108711001725169,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "close_gripper",
+      "type": "gripper",
+      "command": 0.045,
+      "finger_positions": [
+       0.024949325811237887,
+       0.02501667154724807
+      ]
+     },
+     {
+      "stage": "retreat_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010441108999657445,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "move_pre_place",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.019508406,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.01018258399926708,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "open_gripper_release",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       1.3635032336897707e-11,
+       1.2294064330292773e-11
+      ]
+     },
+     {
+      "stage": "retreat_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.014430212002480403,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "return_home",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.015277708,
+      "error_code": 1,
+      "execution_success": true
+     }
+    ],
+    "success": false,
+    "grasp_assist": true,
+    "start_time": 681.39,
+    "target": {
+     "position": [
+      0.5308754444122314,
+      0.05707818269729614,
+      0.025633384178814576
+     ],
+     "yaw": 0.4345166030568799,
+     "confidence": 0.8437111377716064,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "grasp_detected": true,
+    "motion_success": true,
+    "verification": {
+     "target_class": "blue_cube",
+     "expected_position": [
+      0.45,
+      0.3,
+      0.025
+     ],
+     "tolerance_xy_m": 0.04,
+     "tolerance_z_m": 0.03,
+     "checks": {
+      "gripper_open": true,
+      "target_observed": false
+     },
+     "finger_positions": [
+      -2.667287855176156e-16,
+      2.666496878734942e-16
+     ],
+     "reason": "blue_cube not visible after placing",
+     "ground_truth": {
+      "position": [
+       0.4303652964366221,
+       0.29922552756826415,
+       0.024999895067734923
+      ],
+      "placement_error_xy_m": 0.019649971795634845,
+      "placement_error_z_m": 1.049322650784057e-07,
+      "within_tolerance": true
+     },
+     "success": false
+    },
+    "end_time": 701.6080000000001
+   },
+   "final_ground_truth": [
+    0.4303652964366221,
+    0.29922552756826415,
+    0.024999895067734923
+   ],
+   "gt_placement_error_xy_m": 0.019649971795634845,
+   "gt_success": true,
+   "category": "success",
+   "video": "data/runs/closed_loop/baseline_v1/trial23_touching_blue_cube.mp4"
+  },
+  {
+   "trial": 24,
+   "scenario": "stacked",
+   "target_class": "red_cube",
+   "method": "baseline",
+   "scenario_detail": {
+    "below": "green_cube",
+    "target_z_above_table": 0.07500000000000001
+   },
+   "layout_world": {
+    "red_cube": [
+     0.42647405447382214,
+     -0.27529788516169146,
+     0.28640543799082896
+    ],
+    "green_cube": [
+     0.42647405447382214,
+     -0.27529788516169146,
+     0.30484125098019144
+    ],
+    "blue_cube": [
+     0.509220714560225,
+     0.031539753274902604,
+     2.4078913729804245
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "blue_cube": {
+     "estimate": [
+      0.5086159110069275,
+      0.03059418871998787,
+      0.025633946377942037
+     ],
+     "ground_truth": [
+      0.509220714560225,
+      0.031539753274902584,
+      0.024999597623173497
+     ],
+     "error_m": 0.0012892936082478448,
+     "error_xy_m": 0.0011224436135469573
+    },
+    "red_cube": {
+     "estimate": [
+      0.42590412497520447,
+      -0.2761569321155548,
+      0.075645138658583
+     ],
+     "ground_truth": [
+      0.42647405447382214,
+      -0.2752978851616914,
+      0.07499911677201021
+     ],
+     "error_m": 0.0012166041181368935,
+     "error_xy_m": 0.0010309128490500977
+    },
+    "green_cube": {
+     "estimate": [
+      0.4496247470378876,
+      -0.2688937485218048,
+      0.032468136467423914
+     ],
+     "ground_truth": [
+      0.4264740544738221,
+      -0.2752978851616914,
+      0.02499959192160406
+     ],
+     "error_m": 0.02515445666141709,
+     "error_xy_m": 0.024020148465365803
+    }
+   },
+   "target_published": true,
+   "rejected_objects": {},
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.42647405447382214,
+     -0.2752978851616914,
+     0.07499911677201021
+    ],
+    "green_cube": [
+     0.4264740544738221,
+     -0.2752978851616914,
+     0.02499959192160406
+    ],
+    "blue_cube": [
+     0.509220714560225,
+     0.031539753274902584,
+     0.024999597623173497
+    ]
+   },
+   "wall_time_s": 21.98779755400028,
+   "report": {
+    "target_class": "red_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       -1.2588115193966857e-16,
+       1.2588486023645546e-16
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.024286304999999998,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.011753173999750288,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "close_gripper",
+      "type": "gripper",
+      "command": 0.045,
+      "finger_positions": [
+       0.025065486510558555,
+       0.024932728862769267
+      ]
+     },
+     {
+      "stage": "retreat_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.011190009001438739,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "move_pre_place",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.017587334,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010362716999225086,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "open_gripper_release",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       7.269207797551011e-12,
+       7.326199626945882e-12
+      ]
+     },
+     {
+      "stage": "retreat_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010865124000702053,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "return_home",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.015946381,
+      "error_code": 1,
+      "execution_success": true
+     }
+    ],
+    "success": true,
+    "grasp_assist": true,
+    "start_time": 709.149,
+    "target": {
+     "position": [
+      0.42590412497520447,
+      -0.2761569321155548,
+      0.075645138658583
+     ],
+     "yaw": 0.2863602245048371,
+     "confidence": 0.9507655501365662,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "grasp_detected": true,
+    "motion_success": true,
+    "verification": {
+     "target_class": "red_cube",
+     "expected_position": [
+      0.45,
+      0.3,
+      0.025
+     ],
+     "tolerance_xy_m": 0.04,
+     "tolerance_z_m": 0.03,
+     "checks": {
+      "gripper_open": true,
+      "target_observed": true,
+      "within_tolerance": true
+     },
+     "finger_positions": [
+      -4.393486133476918e-15,
+      4.3796094468167414e-15
+     ],
+     "observed_position": [
+      0.45044973492622375,
+      0.29887205362319946,
+      0.025656930673067423
+     ],
+     "placement_error_xy_m": 0.0012143000176245203,
+     "placement_error_z_m": 0.0006569306730674213,
+     "ground_truth": {
+      "position": [
+       0.45079038824674533,
+       0.2998567081701487,
+       0.024999114169095504
+      ],
+      "placement_error_xy_m": 0.0008032721388765293,
+      "placement_error_z_m": 8.858309044970647e-07,
+      "within_tolerance": true,
+      "localization_error_m": 0.0012321979607628076
+     },
+     "success": true
+    },
+    "end_time": 730.888
+   },
+   "final_ground_truth": [
+    0.45079038824674533,
+    0.2998567081701487,
+    0.024999114169095504
+   ],
+   "gt_placement_error_xy_m": 0.0008032721388765293,
+   "gt_success": true,
+   "category": "success",
+   "video": "data/runs/closed_loop/baseline_v1/trial24_stacked_red_cube.mp4"
+  },
+  {
+   "trial": 25,
+   "scenario": "stacked",
+   "target_class": "green_cube",
+   "method": "baseline",
+   "scenario_detail": {
+    "below": "red_cube",
+    "target_z_above_table": 0.07500000000000001
+   },
+   "layout_world": {
+    "green_cube": [
+     0.4125009654065129,
+     -0.22347754753554738,
+     -0.719112294590143
+    ],
+    "red_cube": [
+     0.4125009654065129,
+     -0.22347754753554738,
+     -0.9604651305983014
+    ],
+    "blue_cube": [
+     0.4992180558694206,
+     -0.36523114813270896,
+     2.4756508992832815
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "blue_cube": {
+     "estimate": [
+      0.49855837225914,
+      -0.3661470115184784,
+      0.02563764949365057
+     ],
+     "ground_truth": [
+      0.4992180558694206,
+      -0.36523114813270896,
+      0.024999597623173497
+     ],
+     "error_m": 0.0012965717860902064,
+     "error_xy_m": 0.0011287108607016488
+    },
+    "green_cube": {
+     "estimate": [
+      0.4120709300041199,
+      -0.22419443726539612,
+      0.0756510010936188
+     ],
+     "ground_truth": [
+      0.4125009654065129,
+      -0.22347754753554738,
+      0.07499911715136709
+     ],
+     "error_m": 0.0010601009415331824,
+     "error_xy_m": 0.0008359792653373077
+    }
+   },
+   "target_published": true,
+   "rejected_objects": {},
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.4125009654065129,
+     -0.2234775475355474,
+     0.0249995919232876
+    ],
+    "green_cube": [
+     0.4125009654065129,
+     -0.22347754753554738,
+     0.07499911715136709
+    ],
+    "blue_cube": [
+     0.4992180558694206,
+     -0.36523114813270896,
+     0.024999597623173497
+    ]
+   },
+   "wall_time_s": 22.592408329997852,
+   "report": {
+    "target_class": "green_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       5.543315212429747e-16,
+       -5.543572405466073e-16
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.01578682,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010658122002496384,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "close_gripper",
+      "type": "gripper",
+      "command": 0.045,
+      "finger_positions": [
+       0.025002870756376937,
+       0.0249966446554155
+      ]
+     },
+     {
+      "stage": "retreat_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.01893327799916733,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "move_pre_place",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.015521485,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010207978000835283,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "open_gripper_release",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       1.0168196555192003e-11,
+       1.0247167566580273e-11
+      ]
+     },
+     {
+      "stage": "retreat_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010394937999080867,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "return_home",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.016801781,
+      "error_code": 1,
+      "execution_success": true
+     }
+    ],
+    "success": true,
+    "grasp_assist": true,
+    "start_time": 738.167,
+    "target": {
+     "position": [
+      0.4120709300041199,
+      -0.22419443726539612,
+      0.0756510010936188
+     ],
+     "yaw": 0.7562345520902629,
+     "confidence": 0.9281761050224304,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "grasp_detected": true,
+    "motion_success": true,
+    "verification": {
+     "target_class": "green_cube",
+     "expected_position": [
+      0.45,
+      0.3,
+      0.025
+     ],
+     "tolerance_xy_m": 0.04,
+     "tolerance_z_m": 0.03,
+     "checks": {
+      "gripper_open": true,
+      "target_observed": true,
+      "within_tolerance": true
+     },
+     "finger_positions": [
+      -7.145808822112072e-17,
+      7.143025142224388e-17
+     ],
+     "observed_position": [
+      0.4505516290664673,
+      0.2988051176071167,
+      0.025660127170819245
+     ],
+     "placement_error_xy_m": 0.0013160693597960758,
+     "placement_error_z_m": 0.0006601271708192441,
+     "ground_truth": {
+      "position": [
+       0.4510352071125341,
+       0.29979374123408487,
+       0.024999143850680916
+      ],
+      "placement_error_xy_m": 0.0010555550408945845,
+      "placement_error_z_m": 8.56149319085342e-07,
+      "within_tolerance": true,
+      "localization_error_m": 0.0012837925657747697
+     },
+     "success": true
+    },
+    "end_time": 760.5250000000001
+   },
+   "final_ground_truth": [
+    0.4510352071125341,
+    0.29979374123408487,
+    0.024999143850680916
+   ],
+   "gt_placement_error_xy_m": 0.0010555550408945845,
+   "gt_success": true,
+   "category": "success",
+   "video": "data/runs/closed_loop/baseline_v1/trial25_stacked_green_cube.mp4"
+  },
+  {
+   "trial": 26,
+   "scenario": "stacked",
+   "target_class": "blue_cube",
+   "method": "baseline",
+   "scenario_detail": {
+    "below": "red_cube",
+    "target_z_above_table": 0.07500000000000001
+   },
+   "layout_world": {
+    "blue_cube": [
+     0.41394114432867357,
+     -0.1697545450552467,
+     0.7435525445844477
+    ],
+    "red_cube": [
+     0.41394114432867357,
+     -0.1697545450552467,
+     0.8072351536902798
+    ],
+    "green_cube": [
+     0.5176915310024037,
+     0.047901935676926743,
+     0.04870636838590148
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "green_cube": {
+     "estimate": [
+      0.5170525312423706,
+      0.04693710058927536,
+      0.025630748949647363
+     ],
+     "ground_truth": [
+      0.5176915310024037,
+      0.04790193567692675,
+      0.024999597623173497
+     ],
+     "error_m": 0.0013181727643201296,
+     "error_xy_m": 0.001157249946936984
+    },
+    "blue_cube": {
+     "estimate": [
+      0.4134432077407837,
+      -0.1708255559206009,
+      0.07564997559451128
+     ],
+     "ground_truth": [
+      0.41394114432867357,
+      -0.16975454505524668,
+      0.07499911686226723
+     ],
+     "error_m": 0.001348563016178529,
+     "error_xy_m": 0.0011811033482579765
+    }
+   },
+   "target_published": true,
+   "rejected_objects": {},
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.4139411443286736,
+     -0.16975454505524676,
+     0.0249995919232876
+    ],
+    "green_cube": [
+     0.5176915310024037,
+     0.04790193567692675,
+     0.024999597623173497
+    ],
+    "blue_cube": [
+     0.41394114432867357,
+     -0.16975454505524668,
+     0.07499911686226723
+    ]
+   },
+   "wall_time_s": 22.651288869998098,
+   "report": {
+    "target_class": "blue_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       2.8263082297932443e-18,
+       -2.7764348379580457e-18
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.016023774,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010202357003436191,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "close_gripper",
+      "type": "gripper",
+      "command": 0.045,
+      "finger_positions": [
+       0.029141569382690215,
+       0.020845248863890015
+      ]
+     },
+     {
+      "stage": "retreat_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010425209999084473,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "move_pre_place",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.017158814,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010806018999574007,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "open_gripper_release",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       1.022174251280412e-11,
+       1.030189190730673e-11
+      ]
+     },
+     {
+      "stage": "retreat_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.011240861000260338,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "return_home",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.016220794,
+      "error_code": 1,
+      "execution_success": true
+     }
+    ],
+    "success": true,
+    "grasp_assist": true,
+    "start_time": 767.947,
+    "target": {
+     "position": [
+      0.4134432077407837,
+      -0.1708255559206009,
+      0.07564997559451128
+     ],
+     "yaw": 0.7746215488883883,
+     "confidence": 0.9075117111206055,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "grasp_detected": true,
+    "motion_success": true,
+    "verification": {
+     "target_class": "blue_cube",
+     "expected_position": [
+      0.45,
+      0.3,
+      0.025
+     ],
+     "tolerance_xy_m": 0.04,
+     "tolerance_z_m": 0.03,
+     "checks": {
+      "gripper_open": true,
+      "target_observed": true,
+      "within_tolerance": true
+     },
+     "finger_positions": [
+      -4.553319659403902e-15,
+      4.543504364956564e-15
+     ],
+     "observed_position": [
+      0.4502345025539398,
+      0.30305954813957214,
+      0.025657327982708387
+     ],
+     "placement_error_xy_m": 0.0030685218373288016,
+     "placement_error_z_m": 0.0006573279827083861,
+     "ground_truth": {
+      "position": [
+       0.4508671384697202,
+       0.30404262031537627,
+       0.02499988130168751
+      ],
+      "placement_error_xy_m": 0.004134574722986836,
+      "placement_error_z_m": 1.1869831249150531e-07,
+      "within_tolerance": true,
+      "localization_error_m": 0.0013412290047418861
+     },
+     "success": true
+    },
+    "end_time": 790.393
+   },
+   "final_ground_truth": [
+    0.4508671384697202,
+    0.30404262031537627,
+    0.02499988130168751
+   ],
+   "gt_placement_error_xy_m": 0.004134574722986836,
+   "gt_success": true,
+   "category": "success",
+   "video": "data/runs/closed_loop/baseline_v1/trial26_stacked_blue_cube.mp4"
+  },
+  {
+   "trial": 27,
+   "scenario": "stacked",
+   "target_class": "red_cube",
+   "method": "baseline",
+   "scenario_detail": {
+    "below": "green_cube",
+    "target_z_above_table": 0.07500000000000001
+   },
+   "layout_world": {
+    "red_cube": [
+     0.45448427583149026,
+     -0.09071613885004676,
+     0.5905827313960821
+    ],
+    "green_cube": [
+     0.45448427583149026,
+     -0.09071613885004676,
+     0.8472683113796395
+    ],
+    "blue_cube": [
+     0.6545187904286351,
+     0.09316011913069733,
+     -1.8686913960672362
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "blue_cube": {
+     "estimate": [
+      0.6539422273635864,
+      0.09235817193984985,
+      0.02557568970792555
+     ],
+     "ground_truth": [
+      0.6545187904286353,
+      0.09316011913069731,
+      0.024999597623173497
+     ],
+     "error_m": 0.0011434274594396446,
+     "error_xy_m": 0.0009876964436944346
+    },
+    "red_cube": {
+     "estimate": [
+      0.45566326379776,
+      -0.09298794716596603,
+      0.0756342923227791
+     ],
+     "ground_truth": [
+      0.45448427583149026,
+      -0.09071613885004674,
+      0.07499911717178964
+     ],
+     "error_m": 0.002637152464557825,
+     "error_xy_m": 0.0025595166826744707
+    }
+   },
+   "target_published": true,
+   "rejected_objects": {},
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.45448427583149026,
+     -0.09071613885004674,
+     0.07499911717178964
+    ],
+    "green_cube": [
+     0.45448427583149026,
+     -0.09071613885004677,
+     0.0249995919232876
+    ],
+    "blue_cube": [
+     0.6545187904286353,
+     0.09316011913069731,
+     0.024999597623173497
+    ]
+   },
+   "wall_time_s": 21.598967679998168,
+   "report": {
+    "target_class": "red_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       6.983759855062553e-17,
+       -6.98478157834021e-17
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.016860264,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010573826999461744,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "close_gripper",
+      "type": "gripper",
+      "command": 0.045,
+      "finger_positions": [
+       0.02495981352942219,
+       0.02500756790004722
+      ]
+     },
+     {
+      "stage": "retreat_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010478336000232957,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "move_pre_place",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.01421674,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010196834999078419,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "open_gripper_release",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       1.245694005053086e-11,
+       1.2545077710146752e-11
+      ]
+     },
+     {
+      "stage": "retreat_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010299200999725144,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "return_home",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.016474575999999998,
+      "error_code": 1,
+      "execution_success": true
+     }
+    ],
+    "success": true,
+    "grasp_assist": true,
+    "start_time": 798.07,
+    "target": {
+     "position": [
+      0.45566326379776,
+      -0.09298794716596603,
+      0.0756342923227791
+     ],
+     "yaw": 0.6473805056943642,
+     "confidence": 0.9668476581573486,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "grasp_detected": true,
+    "motion_success": true,
+    "verification": {
+     "target_class": "red_cube",
+     "expected_position": [
+      0.45,
+      0.3,
+      0.025
+     ],
+     "tolerance_xy_m": 0.04,
+     "tolerance_z_m": 0.03,
+     "checks": {
+      "gripper_open": true,
+      "target_observed": true,
+      "within_tolerance": true
+     },
+     "finger_positions": [
+      -2.4565484150418664e-15,
+      2.453261293726023e-15
+     ],
+     "observed_position": [
+      0.4500233829021454,
+      0.2987653613090515,
+      0.025657430744352915
+     ],
+     "placement_error_xy_m": 0.001234860096245605,
+     "placement_error_z_m": 0.0006574307443529132,
+     "ground_truth": {
+      "position": [
+       0.4506886261260915,
+       0.2997835912246155,
+       0.024999602743368987
+      ],
+      "placement_error_xy_m": 0.000721830104386892,
+      "placement_error_z_m": 3.9725663101425335e-07,
+      "within_tolerance": true,
+      "localization_error_m": 0.0013827792256301077
+     },
+     "success": true
+    },
+    "end_time": 819.407
+   },
+   "final_ground_truth": [
+    0.4506886261260915,
+    0.2997835912246155,
+    0.024999602743368987
+   ],
+   "gt_placement_error_xy_m": 0.000721830104386892,
+   "gt_success": true,
+   "category": "success",
+   "video": "data/runs/closed_loop/baseline_v1/trial27_stacked_red_cube.mp4"
+  },
+  {
+   "trial": 28,
+   "scenario": "stacked",
+   "target_class": "green_cube",
+   "method": "baseline",
+   "scenario_detail": {
+    "below": "red_cube",
+    "target_z_above_table": 0.07500000000000001
+   },
+   "layout_world": {
+    "green_cube": [
+     0.49845620878167135,
+     -0.13334517740719926,
+     -0.16907363874736903
+    ],
+    "red_cube": [
+     0.49845620878167135,
+     -0.13334517740719926,
+     -0.27948576222238675
+    ],
+    "blue_cube": [
+     0.390375462815305,
+     0.031774273156052135,
+     2.7614892130441033
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "blue_cube": {
+     "estimate": [
+      0.38969412446022034,
+      0.030796028673648834,
+      0.025683588503621645
+     ],
+     "ground_truth": [
+      0.39037546281530494,
+      0.031774273156052135,
+      0.024999597623173497
+     ],
+     "error_m": 0.0013744190576378545,
+     "error_xy_m": 0.0011921343135158455
+    },
+    "green_cube": {
+     "estimate": [
+      0.49776381254196167,
+      -0.1346866339445114,
+      0.07561535557190019
+     ],
+     "ground_truth": [
+      0.4984562087816713,
+      -0.13334517740719926,
+      0.07499911694809169
+     ],
+     "error_m": 0.001630542313383784,
+     "error_xy_m": 0.0015096086228759934
+    }
+   },
+   "target_published": true,
+   "rejected_objects": {},
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.4984562087816713,
+     -0.1333451774071992,
+     0.0249995919232876
+    ],
+    "green_cube": [
+     0.4984562087816713,
+     -0.13334517740719926,
+     0.07499911694809169
+    ],
+    "blue_cube": [
+     0.39037546281530494,
+     0.031774273156052135,
+     0.024999597623173497
+    ]
+   },
+   "wall_time_s": 20.384506735001196,
+   "report": {
+    "target_class": "green_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       5.888423066453031e-17,
+       -5.878583582909782e-17
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.015579071,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010254415999952471,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "close_gripper",
+      "type": "gripper",
+      "command": 0.045,
+      "finger_positions": [
+       0.024987022054361607,
+       0.025013819899347586
+      ]
+     },
+     {
+      "stage": "retreat_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010383020002336707,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "move_pre_place",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.015023379,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.0461190540008829,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "open_gripper_release",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       1.3230284620619724e-11,
+       1.3332751220074408e-11
+      ]
+     },
+     {
+      "stage": "retreat_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.014106432998232776,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "return_home",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.014637355999999999,
+      "error_code": 1,
+      "execution_success": true
+     }
+    ],
+    "success": true,
+    "grasp_assist": true,
+    "start_time": 826.755,
+    "target": {
+     "position": [
+      0.49776381254196167,
+      -0.1346866339445114,
+      0.07561535557190019
+     ],
+     "yaw": -0.1691406897822949,
+     "confidence": 0.9417974948883057,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "grasp_detected": true,
+    "motion_success": true,
+    "verification": {
+     "target_class": "green_cube",
+     "expected_position": [
+      0.45,
+      0.3,
+      0.025
+     ],
+     "tolerance_xy_m": 0.04,
+     "tolerance_z_m": 0.03,
+     "checks": {
+      "gripper_open": true,
+      "target_observed": true,
+      "within_tolerance": true
+     },
+     "finger_positions": [
+      3.839328595018789e-16,
+      -3.841390391247838e-16
+     ],
+     "observed_position": [
+      0.4497259855270386,
+      0.29877448081970215,
+      0.025659531779501026
+     ],
+     "placement_error_xy_m": 0.001255779117787131,
+     "placement_error_z_m": 0.0006595317795010242,
+     "ground_truth": {
+      "position": [
+       0.4503692920220056,
+       0.2997771740834172,
+       0.02499960288859915
+      ],
+      "placement_error_xy_m": 0.0004313096180447809,
+      "placement_error_z_m": 3.97111400853023e-07,
+      "within_tolerance": true,
+      "localization_error_m": 0.0013618895581556066
+     },
+     "success": true
+    },
+    "end_time": 846.9390000000001
+   },
+   "final_ground_truth": [
+    0.4503692920220056,
+    0.2997771740834172,
+    0.02499960288859915
+   ],
+   "gt_placement_error_xy_m": 0.0004313096180447809,
+   "gt_success": true,
+   "category": "success",
+   "video": "data/runs/closed_loop/baseline_v1/trial28_stacked_green_cube.mp4"
+  },
+  {
+   "trial": 29,
+   "scenario": "stacked",
+   "target_class": "blue_cube",
+   "method": "baseline",
+   "scenario_detail": {
+    "below": "red_cube",
+    "target_z_above_table": 0.07500000000000001
+   },
+   "layout_world": {
+    "blue_cube": [
+     0.5415607597325476,
+     -0.15352668421572743,
+     -0.3878173020327682
+    ],
+    "red_cube": [
+     0.5415607597325476,
+     -0.15352668421572743,
+     -0.6054645402535875
+    ],
+    "green_cube": [
+     0.5043528234397172,
+     0.0157415088625788,
+     -2.550185039440122
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "green_cube": {
+     "estimate": [
+      0.5038542747497559,
+      0.014811785891652107,
+      0.025635322242090815
+     ],
+     "ground_truth": [
+      0.5043528234397172,
+      0.015741508862578777,
+      0.024999597623173497
+     ],
+     "error_m": 0.0012316985792102154,
+     "error_xy_m": 0.0010549576289742139
+    },
+    "blue_cube": {
+     "estimate": [
+      0.5408746600151062,
+      -0.1546424925327301,
+      0.07559610800543418
+     ],
+     "ground_truth": [
+      0.5415607597325475,
+      -0.15352668421572743,
+      0.0749991171184411
+     ],
+     "error_m": 0.001439499615046182,
+     "error_xy_m": 0.0013098706129100383
+    }
+   },
+   "target_published": true,
+   "rejected_objects": {},
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.5415607597325477,
+     -0.15352668421572746,
+     0.0249995919232876
+    ],
+    "green_cube": [
+     0.5043528234397172,
+     0.015741508862578777,
+     0.024999597623173497
+    ],
+    "blue_cube": [
+     0.5415607597325475,
+     -0.15352668421572743,
+     0.0749991171184411
+    ]
+   },
+   "wall_time_s": 19.559123448998434,
+   "report": {
+    "target_class": "blue_cube",
+    "stages": [
+     {
+      "stage": "open_gripper",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       6.893172326190265e-16,
+       -6.89318606451486e-16
+      ]
+     },
+     {
+      "stage": "move_pre_grasp",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.017089293999999998,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.01400103700143518,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "close_gripper",
+      "type": "gripper",
+      "command": 0.045,
+      "finger_positions": [
+       0.024973304086979585,
+       0.024995756043320765
+      ]
+     },
+     {
+      "stage": "retreat_grasp",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010423679999803426,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "move_pre_place",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.014110287000000001,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "approach_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.010399166003480786,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "open_gripper_release",
+      "type": "gripper",
+      "command": 0.0,
+      "finger_positions": [
+       2.3608859309466343e-11,
+       2.3789099640969845e-11
+      ]
+     },
+     {
+      "stage": "retreat_place",
+      "type": "cartesian",
+      "planning_success": true,
+      "planning_time_s": 0.021575238002697006,
+      "fraction": 1.0,
+      "error_code": 1,
+      "execution_success": true
+     },
+     {
+      "stage": "return_home",
+      "type": "ompl",
+      "planning_success": true,
+      "planning_time_s": 0.016322602,
+      "error_code": 1,
+      "execution_success": true
+     }
+    ],
+    "success": true,
+    "grasp_assist": true,
+    "start_time": 854.2470000000001,
+    "target": {
+     "position": [
+      0.5408746600151062,
+      -0.1546424925327301,
+      0.07559610800543418
+     ],
+     "yaw": -0.4668218456334907,
+     "confidence": 0.9365593194961548,
+     "frame": "base_link"
+    },
+    "reachability": {
+     "pre_grasp": true,
+     "pre_place": true,
+     "grasp": true,
+     "place": true
+    },
+    "grasp_detected": true,
+    "motion_success": true,
+    "verification": {
+     "target_class": "blue_cube",
+     "expected_position": [
+      0.45,
+      0.3,
+      0.025
+     ],
+     "tolerance_xy_m": 0.04,
+     "tolerance_z_m": 0.03,
+     "checks": {
+      "gripper_open": true,
+      "target_observed": true,
+      "within_tolerance": true
+     },
+     "finger_positions": [
+      -7.358049514568015e-16,
+      7.344380264866294e-16
+     ],
+     "observed_position": [
+      0.4509120285511017,
+      0.2987852692604065,
+      0.025660420835781926
+     ],
+     "placement_error_xy_m": 0.0015190019248631573,
+     "placement_error_z_m": 0.0006604208357819247,
+     "ground_truth": {
+      "position": [
+       0.4515794215218758,
+       0.2997784032880158,
+       0.024999878952223997
+      ],
+      "placement_error_xy_m": 0.0015948910453465585,
+      "placement_error_z_m": 1.2104777600413508e-07,
+      "within_tolerance": true,
+      "localization_error_m": 0.001366764117969318
+     },
+     "success": true
+    },
+    "end_time": 873.5970000000001
+   },
+   "final_ground_truth": [
+    0.4515794215218758,
+    0.2997784032880158,
+    0.024999878952223997
+   ],
+   "gt_placement_error_xy_m": 0.0015948910453465585,
+   "gt_success": true,
+   "category": "success",
+   "video": "data/runs/closed_loop/baseline_v1/trial29_stacked_blue_cube.mp4"
+  },
+  {
+   "trial": 30,
+   "scenario": "unreachable",
+   "target_class": "red_cube",
+   "method": "baseline",
+   "scenario_detail": {},
+   "layout_world": {
+    "red_cube": [
+     0.82,
+     0.4,
+     0.0
+    ],
+    "green_cube": [
+     0.4238250160461947,
+     -0.0056485172457504396,
+     3.1043497794850916
+    ],
+    "blue_cube": [
+     0.4832572178684795,
+     -0.15672346879732107,
+     -0.9009158244439281
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "blue_cube": {
+     "estimate": [
+      0.48264700174331665,
+      -0.15761321783065796,
+      0.025645396590163093
+     ],
+     "ground_truth": [
+      0.4832572178684794,
+      -0.15672346879732102,
+      0.024999597623173497
+     ],
+     "error_m": 0.0012574073991739939,
+     "error_xy_m": 0.0010788962238012878
+    },
+    "green_cube": {
+     "estimate": [
+      0.4248751699924469,
+      -0.006706560030579567,
+      0.025671569373310187
+     ],
+     "ground_truth": [
+      0.4238250160461947,
+      -0.005648517245750444,
+      0.024999597623173497
+     ],
+     "error_m": 0.001635183132966999,
+     "error_xy_m": 0.0014907306414500257
+    }
+   },
+   "target_published": false,
+   "rejected_objects": {
+    "red_cube": "UNREACHABLE: beyond reach (0.912 m > 0.8 m)"
+   },
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.82,
+     0.4,
+     0.024999597623173497
+    ],
+    "green_cube": [
+     0.4238250160461947,
+     -0.005648517245750444,
+     0.024999597623173497
+    ],
+    "blue_cube": [
+     0.4832572178684794,
+     -0.15672346879732102,
+     0.024999597623173497
+    ]
+   },
+   "wall_time_s": 0.003531623999151634,
+   "report": {
+    "target_class": "red_cube",
+    "stages": [],
+    "success": false,
+    "grasp_assist": true,
+    "start_time": 880.863,
+    "motion_success": false,
+    "failure": "target 'red_cube' rejected by localizer: UNREACHABLE: beyond reach (0.912 m > 0.8 m)",
+    "end_time": 880.864
+   },
+   "final_ground_truth": [
+    0.82,
+    0.4,
+    0.024999597623173497
+   ],
+   "gt_placement_error_xy_m": 0.38327535793473594,
+   "gt_success": false,
+   "category": "refused_by_perception",
+   "video": "data/runs/closed_loop/baseline_v1/trial30_unreachable_red_cube.mp4"
+  },
+  {
+   "trial": 31,
+   "scenario": "unreachable",
+   "target_class": "green_cube",
+   "method": "baseline",
+   "scenario_detail": {},
+   "layout_world": {
+    "green_cube": [
+     0.82,
+     0.4,
+     0.0
+    ],
+    "red_cube": [
+     0.5013613535862503,
+     -0.007329771149281794,
+     -0.7266845744514803
+    ],
+    "blue_cube": [
+     0.5207531726799602,
+     -0.22340932114795592,
+     2.8951329050301142
+    ]
+   },
+   "layout_verified": true,
+   "layout_attempts": 1,
+   "misplaced": [],
+   "perception_fresh": true,
+   "published": {
+    "red_cube": {
+     "estimate": [
+      0.5007763504981995,
+      -0.008264966309070587,
+      0.025639085831815227
+     ],
+     "ground_truth": [
+      0.5013613535862503,
+      -0.007329771149281794,
+      0.024999597623173497
+     ],
+     "error_m": 0.001275054418020365,
+     "error_xy_m": 0.0011030950094717334
+    },
+    "blue_cube": {
+     "estimate": [
+      0.5201128721237183,
+      -0.22429496049880981,
+      0.025631602871755206
+     ],
+     "ground_truth": [
+      0.5207531726799602,
+      -0.22340932114795595,
+      0.024999597623173497
+     ],
+     "error_m": 0.0012624470271419214,
+     "error_xy_m": 0.0010928594887288337
+    }
+   },
+   "target_published": false,
+   "rejected_objects": {
+    "green_cube": "UNREACHABLE: beyond reach (0.912 m > 0.8 m)"
+   },
+   "perception": null,
+   "initial_ground_truth": {
+    "red_cube": [
+     0.5013613535862503,
+     -0.007329771149281794,
+     0.024999597623173497
+    ],
+    "green_cube": [
+     0.82,
+     0.4,
+     0.024999597623173497
+    ],
+    "blue_cube": [
+     0.5207531726799602,
+     -0.22340932114795595,
+     0.024999597623173497
+    ]
+   },
+   "wall_time_s": 0.013669045001734048,
+   "report": {
+    "target_class": "green_cube",
+    "stages": [],
+    "success": false,
+    "grasp_assist": true,
+    "start_time": 888.5020000000001,
+    "motion_success": false,
+    "failure": "target 'green_cube' rejected by localizer: UNREACHABLE: beyond reach (0.912 m > 0.8 m)",
+    "end_time": 888.509
+   },
+   "final_ground_truth": [
+    0.82,
+    0.4,
+    0.024999597623173497
+   ],
+   "gt_placement_error_xy_m": 0.38327535793473594,
+   "gt_success": false,
+   "category": "refused_by_perception",
+   "video": "data/runs/closed_loop/baseline_v1/trial31_unreachable_green_cube.mp4"
+  }
+ ]
+}
